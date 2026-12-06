@@ -1,5 +1,6 @@
 package com.github.tatsuyafujisaki.androidplayground.network
 
+import com.github.tatsuyafujisaki.androidplayground.BuildConfig
 import com.github.tatsuyafujisaki.androidplayground.sample.OkHttpSample.addExtraHeadersInterceptor
 import com.github.tatsuyafujisaki.androidplayground.sample.OkHttpSample.addLoggingInterceptor
 import com.github.tatsuyafujisaki.androidplayground.sample.OkHttpSample.addPeekingRequestInterceptor
@@ -17,9 +18,13 @@ fun createJsonPlaceholderService(json: Json): JsonPlaceholderService =
             OkHttpClient
                 .Builder()
                 .addExtraHeadersInterceptor()
-                .addLoggingInterceptor()
-                .addPeekingResponseInterceptor()
-                .addPeekingRequestInterceptor()
+                .apply {
+                    if (BuildConfig.DEBUG) {
+                        addLoggingInterceptor()
+                        addPeekingResponseInterceptor()
+                        addPeekingRequestInterceptor()
+                    }
+                }
                 .build(),
         )
         .addConverterFactory(

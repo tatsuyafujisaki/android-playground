@@ -6,6 +6,14 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 
 object OkHttpSample {
+    // Caps how much of the response body peekBody() loads into memory to avoid an
+    // OutOfMemoryError on large responses. 1 MiB is the limit that the OkHttp
+    // documentation suggests:
+    // > Warning: this method loads the requested bytes into memory. Most applications
+    // > should set a modest limit on byteCount, such as 1 MiB.
+    // https://lysine.dev/okhttp/5.x/okhttp/okhttp3/-response/peek-body.html
+    private const val DEFAULT_MAX_PEEK_BYTES = 1024L * 1024L
+
     fun OkHttpClient.Builder.addExtraHeadersInterceptor() = addInterceptor {
         val request = it.request().newBuilder()
             .addHeader("X-Brand", Build.BRAND)
@@ -55,7 +63,9 @@ object OkHttpSample {
         }
     }
 
-    fun OkHttpClient.Builder.addPeekingResponseInterceptor() = addInterceptor {
+    fun OkHttpClient.Builder.addPeekingResponseInterceptor(
+        maxPeekBytes: Long = DEFAULT_MAX_PEEK_BYTES,
+    ) = addInterceptor {
         val response = it.proceed(it.request())
         Log.d("👀response", response.toString())
         Log.d("👀response > protocol", response.protocol.toString())
@@ -66,7 +76,7 @@ object OkHttpSample {
         // It will cause the "java.lang.IllegalStateException: closed" error because ...
         // > The response body can be consumed only once.
         // https://square.github.io/okhttp/5.x/okhttp/okhttp3/-response-body/
-        Log.d("👀response > body", response.peekBody(Long.MAX_VALUE).string())
+        Log.d("👀response > body", response.peekBody(maxPeekBytes).string())
         response
     }
 }
