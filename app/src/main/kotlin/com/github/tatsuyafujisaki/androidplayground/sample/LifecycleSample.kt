@@ -7,11 +7,10 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onCompletion
-import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 object LifecycleSample {
     object RepeatOnLifecycle {
@@ -22,10 +21,14 @@ object LifecycleSample {
             onCompletion: suspend () -> Unit,
         ) = lifecycleOwner.lifecycleScope.launch {
             lifecycleOwner.repeatOnLifecycle(lifecycleState) {
-                MutableSharedFlow<Nothing>() // Use SharedFlow, which never completes, unless the CoroutineScope is canceled.
-                    .onStart { onStart() }
-                    .onCompletion { onCompletion() }
-                    .launchIn(this)
+                try {
+                    onStart()
+                    awaitCancellation()
+                } finally {
+                    withContext(NonCancellable) {
+                        onCompletion()
+                    }
+                }
             }
         }
 
