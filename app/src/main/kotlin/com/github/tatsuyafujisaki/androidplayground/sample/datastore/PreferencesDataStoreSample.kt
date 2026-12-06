@@ -5,10 +5,11 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
-val Context.dataStore: DataStore<Preferences> by preferencesDataStore("")
+val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
 
 object PreferencesDataStoreSample {
     suspend fun <T> get(
@@ -21,14 +22,24 @@ object PreferencesDataStoreSample {
         context: Context,
         key: Preferences.Key<T>,
         value: T,
-    ) = runCatching {
+    ) = try {
         context.dataStore.edit { it[key] = value }
-    }.isSuccess
+        true
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        false
+    }
 
     suspend fun <T> remove(
         context: Context,
         key: Preferences.Key<T>,
-    ) = runCatching {
+    ) = try {
         context.dataStore.edit { it.remove(key) }
-    }.isSuccess
+        true
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        false
+    }
 }

@@ -38,6 +38,7 @@ import com.google.firebase.remoteconfig.remoteConfigSettings
 import dagger.hilt.android.AndroidEntryPoint
 import java.io.IOException
 import javax.inject.Inject
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import kotlinx.serialization.Serializable
@@ -147,12 +148,15 @@ class MainActivity : ComponentActivity() {
 
         remoteConfig.setDefaultsAsync(R.xml.remote_config_defaults).await()
 
-        runCatching {
+        try {
             remoteConfig.fetchAndActivate().await()
-        }.onSuccess {
             val myRemoteConfig =
                 json.decodeFromString<MyRemoteConfig>(remoteConfig["my_key"].asString())
-            println(myRemoteConfig)
+            Log.d(TAG, myRemoteConfig.toString())
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to fetch and activate remote config.", e)
         }
     }
 
