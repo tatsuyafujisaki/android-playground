@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -19,8 +18,7 @@ private fun RoundedRectangleSpacerExample() {
 
     Spacer(
         modifier = Modifier
-            .clip(shape = shape) // avoids painting outside the corners.
-            .background(color = Color.Magenta)
+            .background(color = Color.Magenta, shape = shape)
             .border(
                 width = 4.dp,
                 color = Color.Cyan,

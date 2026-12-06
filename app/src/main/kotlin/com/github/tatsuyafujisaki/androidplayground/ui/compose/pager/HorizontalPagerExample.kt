@@ -20,7 +20,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
@@ -84,8 +83,10 @@ fun HorizontalPagerExample() {
 private fun CircularIndicator(currentPage: Boolean) {
     Spacer(
         modifier = Modifier
-            .clip(shape = CircleShape)
-            .background(color = Color.White.copy(alpha = if (currentPage) 1.0f else 0.5f))
+            .background(
+                color = Color.White.copy(alpha = if (currentPage) 1.0f else 0.5f),
+                shape = CircleShape,
+            )
             .size(size = 16.dp)
     )
 }

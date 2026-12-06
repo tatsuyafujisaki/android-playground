@@ -5,21 +5,19 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshotFlow
-import kotlinx.coroutines.flow.distinctUntilChanged
 
 @Composable
 fun LazyListExample() {
     val lazyListState = rememberLazyListState()
 
     LaunchedEffect(lazyListState) {
-        snapshotFlow { lazyListState.firstVisibleItemIndex }
-            .distinctUntilChanged().collect {
-                Log.d("👀", "firstVisibleItemIndex = $it")
-            }
+        snapshotFlow { lazyListState.firstVisibleItemIndex }.collect {
+            Log.d("👀", "firstVisibleItemIndex = $it")
+        }
     }
 
     LaunchedEffect(lazyListState) {
-        snapshotFlow { lazyListState.firstVisibleItemScrollOffset }.distinctUntilChanged().collect {
+        snapshotFlow { lazyListState.firstVisibleItemScrollOffset }.collect {
             Log.d("👀", "firstVisibleItemScrollOffset = $it")
         }
     }
