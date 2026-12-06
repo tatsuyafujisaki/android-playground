@@ -16,8 +16,12 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.drawable.toBitmapOrNull
-import androidx.core.net.toUri
+import java.net.URI
+import java.nio.ByteBuffer
 import kotlin.math.max
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 object GraphicsSample {
     object Converter {
@@ -37,16 +41,17 @@ object GraphicsSample {
         ) = ImageVector.vectorResource(id = id)
     }
 
-    fun downloadBitmapOrNull(
-        context: Context,
+    suspend fun downloadBitmapOrNull(
         url: String,
-    ): Bitmap? {
-        val contentResolver = context.contentResolver
-        val uri = url.toUri()
-
-        return runCatching {
-            ImageDecoder.decodeBitmap(ImageDecoder.createSource(contentResolver, uri))
-        }.getOrNull()
+    ): Bitmap? = withContext(Dispatchers.IO) {
+        try {
+            val bytes = URI.create(url).toURL().openStream().use { it.readBytes() }
+            ImageDecoder.decodeBitmap(ImageDecoder.createSource(ByteBuffer.wrap(bytes)))
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
+        }
     }
 
     private fun calculateInSampleSize(

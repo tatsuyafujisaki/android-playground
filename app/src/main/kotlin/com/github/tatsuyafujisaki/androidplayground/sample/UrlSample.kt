@@ -42,7 +42,7 @@ object UrlSample {
          * @param query e.g. "?k1=v1&k2=v2&k2=v3" or "k1=v1&k2=v2&k2=v3"
          */
         fun getQueryParameters(query: String): Map<String, Set<String>> {
-            val queryWithoutQueryMark = query.replace("?", "")
+            val queryWithoutQueryMark = query.removePrefix("?")
             val uri = "?$queryWithoutQueryMark".toUri()
             return uri.queryParameterNames.associateWith {
                 uri.getQueryParameters(it).toSet()
@@ -56,7 +56,7 @@ object UrlSample {
         fun convertToURL(url: String): URL = URI.create(url).toURL()
         fun getHost(url: URL): String = url.host
         fun getPath(url: URL): String = url.path
-        fun getQuery(url: URL): String = url.query
+        fun getQuery(url: URL): String = url.query.orEmpty()
     }
 
     object OkHttpUrl {
