@@ -3,16 +3,16 @@ import com.mikepenz.aboutlibraries.plugin.DuplicateMode
 import java.util.Properties
 
 plugins {
+    alias(libs.plugins.about.libraries)
     alias(libs.plugins.com.android.application)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.firebase.appdistribution)
-    alias(libs.plugins.google.services)
     alias(libs.plugins.firebase.crashlytics)
+    alias(libs.plugins.google.services)
     alias(libs.plugins.hilt)
     alias(libs.plugins.ksp)
-    alias(libs.plugins.protobuf)
-    alias(libs.plugins.about.libraries)
     alias(libs.plugins.parcelize)
+    alias(libs.plugins.protobuf)
     alias(libs.plugins.serialization)
 }
 
@@ -96,8 +96,11 @@ dependencies {
     implementation(libs.about.libraries.compose)
     implementation(libs.about.libraries.core)
     implementation(libs.activity.compose)
+    implementation(libs.appfunctions)
+    implementation(libs.appfunctions.service)
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
+    implementation(libs.compose.material3.adaptive.navigation3)
     implementation(libs.datastore)
     implementation(libs.datastore.preferences)
     implementation(libs.firebase.analytics)
@@ -116,7 +119,6 @@ dependencies {
     implementation(libs.lifecycle.viewmodel.navigation3)
     implementation(libs.logging.interceptor)
     implementation(libs.material3)
-    implementation(libs.compose.material3.adaptive.navigation3)
     implementation(libs.media3.common.ktx)
     implementation(libs.media3.exoplayer)
     implementation(libs.media3.ui.compose.material3)
@@ -125,8 +127,6 @@ dependencies {
     implementation(libs.navigationevent.compose)
     implementation(libs.okhttp)
     implementation(libs.paging.compose)
-    implementation(libs.appfunctions)
-    implementation(libs.appfunctions.service)
     implementation(libs.protobuf.kotlin.lite)
     implementation(libs.retrofit.converter.kotlinx.serialization)
     implementation(libs.room.runtime)
@@ -134,10 +134,10 @@ dependencies {
     implementation(platform(libs.compose.bom))
     implementation(platform(libs.firebase.bom))
     implementation(platform(libs.retrofit.bom))
+    ksp(libs.appfunctions.compiler)
     ksp(libs.hilt.android.compiler)
     ksp(libs.kotlinx.metadata.jvm)
     ksp(libs.room.compiler)
-    ksp(libs.appfunctions.compiler)
     testImplementation(kotlin("test-junit"))
 }
 
