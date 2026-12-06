@@ -1,6 +1,7 @@
 package com.github.tatsuyafujisaki.androidplayground.ui.compose.media
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -10,7 +11,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.github.tatsuyafujisaki.androidplayground.R
 import com.github.tatsuyafujisaki.androidplayground.ui.compose.preview.BooleanProvider
@@ -20,7 +20,7 @@ private fun CircleBorderImageExample(
     @DrawableRes id: Int,
     modifier: Modifier = Modifier,
     circle: Boolean = false,
-    border: Pair<Dp, Color>? = null,
+    border: BorderStroke? = null,
 ) {
     Image(
         painter = painterResource(id = id),
@@ -51,6 +51,6 @@ private fun BorderedImageExamplePreview(
         id = R.drawable.ic_android_robot,
         modifier = Modifier.size(size = 200.dp),
         circle = circle,
-        border = 8.dp to Color.Red,
+        border = BorderStroke(width = 8.dp, color = Color.Red),
     )
 }

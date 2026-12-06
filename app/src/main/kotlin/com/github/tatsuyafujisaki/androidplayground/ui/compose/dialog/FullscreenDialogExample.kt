@@ -17,14 +17,17 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 
 @Composable
-fun FullscreenDialogExample(onDismissRequest: () -> Unit = {}) {
+fun FullscreenDialogExample(
+    modifier: Modifier = Modifier,
+    onDismissRequest: () -> Unit = {},
+) {
     Dialog(
         onDismissRequest = { onDismissRequest() },
         properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
         Box(
             modifier =
-            Modifier
+            modifier
                 .background(Color.White)
                 .fillMaxSize(),
             contentAlignment = Alignment.Center,

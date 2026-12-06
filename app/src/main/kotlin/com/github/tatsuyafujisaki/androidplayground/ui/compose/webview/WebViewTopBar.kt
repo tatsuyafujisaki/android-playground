@@ -24,6 +24,7 @@ fun WebViewTopBar(
     onBackClick: () -> Unit,
     onReloadClick: () -> Unit,
     onForwardClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     TopAppBar(
         title = {
@@ -33,6 +34,7 @@ fun WebViewTopBar(
                 overflow = TextOverflow.Ellipsis,
             )
         },
+        modifier = modifier,
         navigationIcon = {
             Icon(
                 painter = painterResource(R.drawable.close_24),

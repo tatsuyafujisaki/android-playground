@@ -19,15 +19,17 @@ import androidx.compose.ui.tooling.preview.Preview
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun <T> DropdownMenuExample(
-    options: Iterable<T>,
+    options: List<T>,
     selectedValue: String,
     onClick: (T) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     var expanded by remember { mutableStateOf(false) }
 
     ExposedDropdownMenuBox(
         expanded = expanded,
         onExpandedChange = { expanded = !expanded },
+        modifier = modifier,
     ) {
         TextField(
             value = selectedValue,

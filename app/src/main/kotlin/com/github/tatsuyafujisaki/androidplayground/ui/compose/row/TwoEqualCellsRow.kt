@@ -16,11 +16,11 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 private fun TwoEqualCellsRow(
+    leftCellContent: @Composable BoxScope.() -> Unit,
+    rightCellContent: @Composable BoxScope.() -> Unit,
     modifier: Modifier = Modifier,
     leftCellModifier: Modifier = Modifier,
     rightCellModifier: Modifier = Modifier,
-    leftCellContent: @Composable BoxScope.() -> Unit,
-    rightCellContent: @Composable BoxScope.() -> Unit
 ) {
     Row(
         modifier = modifier,

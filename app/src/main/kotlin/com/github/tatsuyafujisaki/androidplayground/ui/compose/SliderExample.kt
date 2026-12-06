@@ -11,6 +11,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
@@ -19,11 +20,12 @@ fun SliderExample(
     onValueChange: (Float) -> Unit,
     onValueChangeStarted: () -> Unit,
     onValueChangeFinished: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     var sliderValue by remember { mutableFloatStateOf(0f) }
     var started by remember { mutableStateOf(true) }
 
-    Column {
+    Column(modifier = modifier) {
         Text(text = sliderValue.toString())
         Slider(
             state = rememberSliderState(

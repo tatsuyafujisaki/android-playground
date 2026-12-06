@@ -27,6 +27,7 @@ fun WebViewExample(
     title: String,
     url: String,
     onBack: () -> Unit,
+    modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
 ) {
     var canGoBack by remember { mutableStateOf(false) }
@@ -38,7 +39,7 @@ fun WebViewExample(
     }
 
     Scaffold(
-        modifier = Modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize(),
         topBar = {
             WebViewTopBar(
                 title = title,

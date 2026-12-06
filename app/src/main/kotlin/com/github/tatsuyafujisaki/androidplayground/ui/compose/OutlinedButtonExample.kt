@@ -18,10 +18,11 @@ import com.github.tatsuyafujisaki.androidplayground.ui.compose.preview.BooleanPr
 fun OutlinedButtonExample(
     enabled: Boolean,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     OutlinedButton(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         enabled = enabled,
         border =
         BorderStroke(
@@ -44,5 +45,5 @@ fun OutlinedButtonExample(
 private fun OutlinedButtonExamplePreview(
     @PreviewParameter(BooleanProvider::class) enabled: Boolean,
 ) {
-    OutlinedButtonExample(enabled) {}
+    OutlinedButtonExample(enabled = enabled, onClick = {})
 }
