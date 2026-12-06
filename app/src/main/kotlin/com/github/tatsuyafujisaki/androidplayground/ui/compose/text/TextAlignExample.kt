@@ -1,4 +1,4 @@
-package com.github.tatsuyafujisaki.androidplayground.ui.compose
+package com.github.tatsuyafujisaki.androidplayground.ui.compose.text
 
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text

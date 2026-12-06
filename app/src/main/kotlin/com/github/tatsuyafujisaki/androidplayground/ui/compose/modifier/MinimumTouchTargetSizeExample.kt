@@ -1,4 +1,4 @@
-package com.github.tatsuyafujisaki.androidplayground.ui.compose
+package com.github.tatsuyafujisaki.androidplayground.ui.compose.modifier
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
@@ -16,7 +16,6 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntSize
-import com.github.tatsuyafujisaki.androidplayground.ui.compose.media.logSizeChanged
 
 @Preview
 @Composable

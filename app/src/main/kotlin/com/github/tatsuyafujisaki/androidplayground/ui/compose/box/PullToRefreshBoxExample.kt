@@ -16,7 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.tooling.preview.Preview
 import coil3.compose.AsyncImage
-import com.github.tatsuyafujisaki.androidplayground.ui.compose.media.fillWindowHeight
+import com.github.tatsuyafujisaki.androidplayground.ui.compose.modifier.fillWindowHeight
 import com.github.tatsuyafujisaki.androidplayground.sample.RandomImage
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch

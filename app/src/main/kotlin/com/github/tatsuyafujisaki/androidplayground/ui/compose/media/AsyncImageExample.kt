@@ -9,6 +9,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import com.github.tatsuyafujisaki.androidplayground.ui.compose.modifier.circleBorder
 
 @Composable
 private fun AsyncImageExample(

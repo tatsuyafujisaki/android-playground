@@ -1,4 +1,4 @@
-package com.github.tatsuyafujisaki.androidplayground.ui.compose.lazygrid
+package com.github.tatsuyafujisaki.androidplayground.ui.compose.lazy
 
 import android.util.Log
 import androidx.compose.foundation.lazy.rememberLazyListState

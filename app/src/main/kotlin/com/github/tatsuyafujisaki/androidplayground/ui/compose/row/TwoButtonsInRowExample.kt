@@ -1,4 +1,4 @@
-package com.github.tatsuyafujisaki.androidplayground.ui.compose
+package com.github.tatsuyafujisaki.androidplayground.ui.compose.row
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
