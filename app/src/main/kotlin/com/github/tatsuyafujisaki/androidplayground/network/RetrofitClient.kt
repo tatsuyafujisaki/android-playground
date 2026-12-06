@@ -10,25 +10,30 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
+import retrofit2.create
 
-fun createJsonPlaceholderService(json: Json): JsonPlaceholderService =
+fun createOkHttpClient(): OkHttpClient =
+    OkHttpClient
+        .Builder()
+        .addExtraHeadersInterceptor()
+        .apply {
+            if (BuildConfig.DEBUG) {
+                addLoggingInterceptor()
+                addPeekingResponseInterceptor()
+                addPeekingRequestInterceptor()
+            }
+        }
+        .build()
+
+fun createJsonPlaceholderService(
+    json: Json,
+    okHttpClient: OkHttpClient,
+): JsonPlaceholderService =
     Retrofit.Builder()
-        .baseUrl("https://jsonplaceholder.typicode.com")
-        .client(
-            OkHttpClient
-                .Builder()
-                .addExtraHeadersInterceptor()
-                .apply {
-                    if (BuildConfig.DEBUG) {
-                        addLoggingInterceptor()
-                        addPeekingResponseInterceptor()
-                        addPeekingRequestInterceptor()
-                    }
-                }
-                .build(),
-        )
+        .baseUrl("https://jsonplaceholder.typicode.com/")
+        .client(okHttpClient)
         .addConverterFactory(
             json.asConverterFactory("application/json".toMediaType())
         )
         .build()
-        .create(JsonPlaceholderService::class.java)
+        .create<JsonPlaceholderService>()

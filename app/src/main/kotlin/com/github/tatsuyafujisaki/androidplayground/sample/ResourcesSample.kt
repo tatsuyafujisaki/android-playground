@@ -1,18 +1,29 @@
 package com.github.tatsuyafujisaki.androidplayground.sample
 
-import android.content.res.Configuration
+import android.content.Context
 import android.content.res.Resources
+import android.graphics.Rect
+import android.view.WindowManager
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
+import androidx.core.content.getSystemService
 
 object ResourcesSample {
-    fun dpToPixel(dp: Int) = (dp * Resources.getSystem().displayMetrics.density).toInt()
+    fun dpToPixel(resources: Resources, dp: Int): Int =
+        (dp * resources.displayMetrics.density).toInt()
 
-    fun pixelToDp(pixel: Int) = (pixel / Resources.getSystem().displayMetrics.density).toInt()
+    fun pixelToDp(resources: Resources, pixel: Int): Int =
+        (pixel / resources.displayMetrics.density).toInt()
 
-    object OrientationSample {
-        fun isPortrait(resources: Resources) =
-            resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT
+    @Composable
+    fun dpToPixel(dp: Dp): Float = with(LocalDensity.current) { dp.toPx() }
 
-        fun isLandscape(resources: Resources) =
-            resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+    @Composable
+    fun pixelToDp(pixel: Float): Dp = with(LocalDensity.current) { pixel.toDp() }
+
+    object WindowMetricsSample {
+        fun getWindowBounds(context: Context): Rect? =
+            context.getSystemService<WindowManager>()?.currentWindowMetrics?.bounds
     }
 }

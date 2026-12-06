@@ -1,6 +1,7 @@
 package com.github.tatsuyafujisaki.androidplayground.network
 
-import java.time.LocalDateTime
+import kotlin.time.Duration.Companion.hours
+import kotlin.time.TimeMark
 import okhttp3.Interceptor
 import okhttp3.Protocol
 import okhttp3.Response
@@ -10,7 +11,7 @@ import okhttp3.ResponseBody.Companion.toResponseBody
 // https://square.github.io/okhttp/recipes/#response-caching-kt-java
 @Suppress("unused")
 class CacheInterceptor(
-    private val cache: Set<Triple<String, String, LocalDateTime>>,
+    private val cache: Set<Triple<String, String, TimeMark>>,
     private val upsert: (String, String) -> Unit,
 ) : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
@@ -18,7 +19,7 @@ class CacheInterceptor(
         val url = request.url.toString()
         val cachedResponseJson =
             cache.firstOrNull { (cachedUrl, _, createdAt) ->
-                cachedUrl == url && isLessThan1HoursOld(createdAt)
+                cachedUrl == url && isLessThan1HourOld(createdAt)
             }?.second
 
         return if (cachedResponseJson != null) {
@@ -38,6 +39,6 @@ class CacheInterceptor(
         }
     }
 
-    private fun isLessThan1HoursOld(localDateTime: LocalDateTime) =
-        localDateTime.isAfter(LocalDateTime.now().minusHours(1))
+    private fun isLessThan1HourOld(createdAt: TimeMark) =
+        createdAt.elapsedNow() < 1.hours
 }

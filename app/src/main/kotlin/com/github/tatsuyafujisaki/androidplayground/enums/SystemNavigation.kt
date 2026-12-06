@@ -1,18 +1,24 @@
 package com.github.tatsuyafujisaki.androidplayground.enums
 
-import android.content.Context
-import android.provider.Settings
+import android.view.WindowInsets
 
 enum class SystemNavigation {
-    THREE_BUTTON,
-    TWO_BUTTON,
+    BUTTON,
     GESTURE,
     ;
 
     companion object {
-        fun create(context: Context) =
-            entries.getOrNull(
-                Settings.Secure.getInt(context.contentResolver, "navigation_mode", -1),
-            )
+        fun from(windowInsets: WindowInsets): SystemNavigation {
+            val tappableInsets = windowInsets.getInsets(WindowInsets.Type.tappableElement())
+            return if (
+                tappableInsets.bottom == 0 &&
+                tappableInsets.left == 0 &&
+                tappableInsets.right == 0
+            ) {
+                GESTURE
+            } else {
+                BUTTON
+            }
+        }
     }
 }

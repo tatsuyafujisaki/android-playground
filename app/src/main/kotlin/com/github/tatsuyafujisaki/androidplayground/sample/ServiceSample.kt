@@ -14,12 +14,13 @@ enum class MyNetworkType {
     UNKNOWN,
 }
 
-fun getMemoryInfo(context: Context): ActivityManager.MemoryInfo =
-    ActivityManager.MemoryInfo().also {
-        context.getSystemService<ActivityManager>()!!.getMemoryInfo(it)
+fun getMemoryInfo(context: Context): ActivityManager.MemoryInfo? =
+    context.getSystemService<ActivityManager>()?.let { activityManager ->
+        ActivityManager.MemoryInfo().also(activityManager::getMemoryInfo)
     }
 
-fun getInputMethodManager(context: Context) = context.getSystemService<InputMethodManager>()!!
+fun getInputMethodManager(context: Context): InputMethodManager? =
+    context.getSystemService<InputMethodManager>()
 
 fun getNetworkType(context: Context): MyNetworkType {
     val capabilities = getActiveNetworkCapabilities(context)
@@ -31,16 +32,16 @@ fun getNetworkType(context: Context): MyNetworkType {
     }
 }
 
-fun isNetworkAvailable(context: Context) =
+fun isNetworkAvailable(context: Context): Boolean =
     getActiveNetworkCapabilities(context)?.run {
-        hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) ||
-                hasTransport(NetworkCapabilities.TRANSPORT_WIFI) ||
-                hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)
+        hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+            hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
     } ?: false
 
-fun isInteractive(context: Context) = context.getSystemService<PowerManager>()!!.isInteractive
+fun isInteractive(context: Context): Boolean =
+    context.getSystemService<PowerManager>()?.isInteractive == true
 
 private fun getActiveNetworkCapabilities(context: Context): NetworkCapabilities? =
-    with(context.getSystemService<ConnectivityManager>()!!) {
-        getNetworkCapabilities(activeNetwork)
+    context.getSystemService<ConnectivityManager>()?.let { connectivityManager ->
+        connectivityManager.getNetworkCapabilities(connectivityManager.activeNetwork)
     }
