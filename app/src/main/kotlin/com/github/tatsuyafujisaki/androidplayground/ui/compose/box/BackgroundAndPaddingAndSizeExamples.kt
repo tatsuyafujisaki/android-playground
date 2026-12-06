@@ -16,8 +16,8 @@ private val innerSize = 8.dp
 private val outerSize = 32.dp
 
 // How does the order of padding() and size() affect the overall size?
-// If size() is called before padding() in a Modifier's method chain, the total size is padding + size.
-// If padding() is called before size() in a Modifier's method chain, the total size is size.
+// If size() is called before padding() in a Modifier's method chain, the total size is size.
+// If padding() is called before size() in a Modifier's method chain, the total size is size + 2 * padding.
 
 // How does the order of background() and padding() affect where to color?
 // If background() is called before padding() in a Modifier's method chain, the padding is painted.
