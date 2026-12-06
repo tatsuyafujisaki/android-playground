@@ -27,7 +27,6 @@ import androidx.navigation3.ui.NavDisplay
 import com.github.tatsuyafujisaki.androidplayground.R
 import com.github.tatsuyafujisaki.androidplayground.data.MyRemoteConfig
 import com.github.tatsuyafujisaki.androidplayground.network.JsonPlaceholderService
-import com.github.tatsuyafujisaki.androidplayground.ui.activity.MainActivity.Screen.Third
 import com.github.tatsuyafujisaki.androidplayground.ui.compose.screen.MainScreen
 import com.github.tatsuyafujisaki.androidplayground.ui.compose.screen.SecondScreen
 import com.github.tatsuyafujisaki.androidplayground.ui.compose.screen.ThirdScreen
@@ -58,7 +57,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             val backStack = rememberNavBackStack(Screen.Main)
-            val currentDestination = backStack.last() as Screen
+            val currentDestination = backStack.lastOrNull() as? Screen
 
             val items = listOf(
                 Screen.Main,
@@ -71,7 +70,9 @@ class MainActivity : ComponentActivity() {
                     topBar = {
                         TopAppBar(
                             title = {
-                                Text(text = stringResource(currentDestination.resourceId))
+                                currentDestination?.let {
+                                    Text(text = stringResource(it.resourceId))
+                                }
                             },
                             colors = TopAppBarDefaults.topAppBarColors(
                                 containerColor = MaterialTheme.colorScheme.primary,
@@ -110,7 +111,7 @@ class MainActivity : ComponentActivity() {
                             entry<Screen.Main> {
                                 MainScreen(
                                     onClick = {
-                                        backStack.add(Third)
+                                        backStack.add(Screen.Third)
                                     }
                                 )
                             }
