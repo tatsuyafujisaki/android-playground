@@ -1,6 +1,8 @@
 package com.github.tatsuyafujisaki.androidplayground.ui.compose.webview
 
 import android.annotation.SuppressLint
+import android.view.GestureDetector
+import android.view.MotionEvent
 import android.view.ViewGroup
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -67,10 +69,21 @@ fun WebViewExample(
                             canGoForward = view?.canGoForward() == true
                         }
                     }
-                    onClick?.let {
-                        setOnTouchListener { v, _ ->
-                            it.invoke()
-                            v.performClick()
+                    onClick?.let { onTap ->
+                        val gestureDetector = GestureDetector(
+                            context,
+                            object : GestureDetector.SimpleOnGestureListener() {
+                                override fun onSingleTapUp(e: MotionEvent): Boolean {
+                                    onTap()
+                                    return true
+                                }
+                            },
+                        )
+                        setOnTouchListener { v, event ->
+                            if (gestureDetector.onTouchEvent(event)) {
+                                v.performClick()
+                            }
+                            false
                         }
                     }
                     webView = this
@@ -79,7 +92,11 @@ fun WebViewExample(
             modifier = Modifier
                 .padding(paddingValues)
                 .fillMaxSize(),
-            onRelease = { webView = null },
+            onRelease = {
+                it.stopLoading()
+                it.destroy()
+                webView = null
+            },
             update = {
                 if (it.tag != url) {
                     it.tag = url
