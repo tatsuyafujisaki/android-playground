@@ -108,6 +108,7 @@ fun WebViewExample(
     }
     NavigationBackHandler(
         state = rememberNavigationEventState(currentInfo = NavigationEventInfo.None),
+        isBackEnabled = canGoBack,
         onBackCompleted = goBack,
     )
 }
