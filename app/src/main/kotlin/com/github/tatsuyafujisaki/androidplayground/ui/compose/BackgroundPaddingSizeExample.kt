@@ -20,7 +20,7 @@ private fun MyDivider() {
 
 @Preview
 @Composable
-fun BackgroundPaddingSizeExample() {
+private fun BackgroundPaddingSizeExample() {
     val size = 40.dp
     val padding = 20.dp
 

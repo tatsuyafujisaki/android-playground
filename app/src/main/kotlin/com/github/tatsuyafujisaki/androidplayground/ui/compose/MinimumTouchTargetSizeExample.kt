@@ -20,7 +20,7 @@ import com.github.tatsuyafujisaki.androidplayground.ui.compose.media.logSizeChan
 
 @Preview
 @Composable
-fun Example() {
+private fun Example() {
     val density = LocalDensity.current
     Text(
         text = "Hello",
@@ -34,7 +34,7 @@ fun Example() {
 
 @Preview
 @Composable
-fun MinimumTouchTargetSizeExample() {
+private fun MinimumTouchTargetSizeExample() {
     var selected by remember { mutableStateOf(false) }
 
     Row(verticalAlignment = Alignment.CenterVertically) {

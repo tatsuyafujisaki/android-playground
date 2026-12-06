@@ -34,7 +34,7 @@ private val URLS = List(size = 3) { RandomImage.getUrl() }
 
 @Preview
 @Composable
-fun HorizontalPagerExample() {
+private fun HorizontalPagerExample() {
     val screenWidth = LocalWindowInfo.current.containerDpSize.width
     val pagerState = rememberPagerState(pageCount = { URLS.size })
     val uriHandler = LocalUriHandler.current

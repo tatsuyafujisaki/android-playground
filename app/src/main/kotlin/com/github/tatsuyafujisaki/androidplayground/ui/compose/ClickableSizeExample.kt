@@ -21,7 +21,7 @@ private fun MyDivider() {
 
 @Preview
 @Composable
-fun ClickableSizeExample() {
+private fun ClickableSizeExample() {
     Column {
         Text(
             text = "Click me!",

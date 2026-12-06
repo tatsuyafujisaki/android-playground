@@ -14,7 +14,7 @@ import androidx.compose.ui.unit.dp
 
 @Preview(showBackground = true)
 @Composable
-fun PaddingAndHeightExample1() {
+private fun PaddingAndHeightExample1() {
     Box(
         // Total size including padding is 200x200.
         modifier =
@@ -30,7 +30,7 @@ fun PaddingAndHeightExample1() {
 
 @Preview(showBackground = true)
 @Composable
-fun PaddingAndHeightExample2() {
+private fun PaddingAndHeightExample2() {
     Box(
         // Total size including padding is 100x100.
         modifier =

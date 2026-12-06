@@ -12,7 +12,7 @@ import androidx.compose.ui.unit.dp
 
 @Preview
 @Composable
-fun RoundedCornerExample(modifier: Modifier = Modifier) {
+private fun RoundedCornerExample(modifier: Modifier = Modifier) {
     Box(
         modifier =
         modifier

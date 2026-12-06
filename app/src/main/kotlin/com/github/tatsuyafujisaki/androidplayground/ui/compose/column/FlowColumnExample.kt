@@ -11,7 +11,7 @@ import androidx.compose.ui.unit.dp
 @OptIn(ExperimentalLayoutApi::class)
 @Preview(showBackground = true)
 @Composable
-fun FlowColumnExample() {
+private fun FlowColumnExample() {
     FlowColumn(
         horizontalArrangement = Arrangement.spacedBy(space = 8.dp),
         verticalArrangement = Arrangement.spacedBy(space = 8.dp),

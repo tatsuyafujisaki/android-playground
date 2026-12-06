@@ -10,7 +10,7 @@ import androidx.compose.ui.unit.dp
 
 @Preview(showBackground = true)
 @Composable
-fun TextAlignExample() {
+private fun TextAlignExample() {
     Text(
         modifier = Modifier.width(100.dp),
         text = "a".repeat(100),

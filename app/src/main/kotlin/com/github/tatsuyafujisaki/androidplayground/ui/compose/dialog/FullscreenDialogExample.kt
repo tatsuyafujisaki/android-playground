@@ -39,7 +39,7 @@ fun FullscreenDialogExample(
 
 @Preview
 @Composable
-fun FullscreenDialogPreviewExample() {
+private fun FullscreenDialogPreviewExample() {
     var isVisible by remember { mutableStateOf(true) }
 
     if (isVisible) {

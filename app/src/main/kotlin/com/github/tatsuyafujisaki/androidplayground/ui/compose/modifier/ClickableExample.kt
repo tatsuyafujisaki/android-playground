@@ -10,7 +10,7 @@ import com.github.tatsuyafujisaki.androidplayground.ui.compose.preview.NullableL
 
 @Preview(showBackground = true)
 @Composable
-fun ClickableExample(
+private fun ClickableExample(
     @PreviewParameter(NullableLambdaProvider::class) onClick: (() -> Unit)?,
 ) {
     Spacer(

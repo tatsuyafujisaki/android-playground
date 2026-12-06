@@ -16,7 +16,7 @@ import com.github.tatsuyafujisaki.androidplayground.R
 
 @Preview(showBackground = true)
 @Composable
-fun WeightedRowExample(
+private fun WeightedRowExample(
     @PreviewParameter(LoremIpsum::class) text: String,
 ) {
     Row(

@@ -12,7 +12,7 @@ import androidx.compose.ui.unit.dp
 
 @Preview
 @Composable
-fun TextButtonExample() {
+private fun TextButtonExample() {
     TextButton(
         onClick = {},
         colors = ButtonDefaults.textButtonColors(

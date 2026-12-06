@@ -66,7 +66,7 @@ fun <T> DropdownMenuExample(
 
 @Preview
 @Composable
-fun DropdownMenuExamplePreview() {
+private fun DropdownMenuExamplePreview() {
     DropdownMenuExample(
         options = listOf("Bacon", "Lettuce", "Tomato"),
         selectedValue = "Bacon",

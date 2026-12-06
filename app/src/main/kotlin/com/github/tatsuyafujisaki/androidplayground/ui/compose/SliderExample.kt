@@ -50,7 +50,7 @@ fun SliderExample(
 
 @Preview(showBackground = true)
 @Composable
-fun SliderExamplePreview() {
+private fun SliderExamplePreview() {
     SliderExample(
         maxValue = 3f,
         onValueChange = {

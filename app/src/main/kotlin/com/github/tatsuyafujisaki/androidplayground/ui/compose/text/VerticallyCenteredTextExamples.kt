@@ -16,7 +16,7 @@ import com.github.tatsuyafujisaki.androidplayground.R
 
 @Preview(showBackground = true)
 @Composable
-fun VerticallyCenteredTextExample1(
+private fun VerticallyCenteredTextExample1(
     @PreviewParameter(LoremIpsum::class) text: String,
 ) {
     Row(modifier = Modifier.fillMaxWidth()) {
@@ -38,7 +38,7 @@ fun VerticallyCenteredTextExample1(
 
 @Preview(showBackground = true)
 @Composable
-fun VerticallyCenteredTextExample2(
+private fun VerticallyCenteredTextExample2(
     @PreviewParameter(LoremIpsum::class) text: String,
 ) {
     Row(

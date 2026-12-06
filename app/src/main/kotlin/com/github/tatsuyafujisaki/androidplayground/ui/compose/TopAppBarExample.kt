@@ -9,7 +9,7 @@ import androidx.compose.ui.tooling.preview.Preview
 @OptIn(ExperimentalMaterial3Api::class)
 @Preview(showBackground = true)
 @Composable
-fun TopAppBarExample() {
+private fun TopAppBarExample() {
     TopAppBar(
         title = {
             Text("Title")

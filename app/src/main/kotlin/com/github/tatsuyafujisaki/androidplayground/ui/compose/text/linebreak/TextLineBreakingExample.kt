@@ -45,7 +45,7 @@ private val presetNameStyle = SpanStyle(fontWeight = FontWeight.Bold, fontSize =
 
 @Preview
 @Composable
-fun TextLineBreakingDemo() {
+private fun TextLineBreakingExample() {
     val selectedFontSize = remember { mutableFloatStateOf(16f) }
 
     Column(modifier = Modifier.fillMaxSize()) {

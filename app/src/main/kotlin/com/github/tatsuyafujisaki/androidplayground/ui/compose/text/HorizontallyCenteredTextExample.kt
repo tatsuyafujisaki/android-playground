@@ -12,7 +12,7 @@ import com.github.tatsuyafujisaki.androidplayground.ui.compose.preview.LoremIpsu
 
 @Preview(showBackground = true)
 @Composable
-fun HorizontallyCenteredTextExample(
+private fun HorizontallyCenteredTextExample(
     @PreviewParameter(LoremIpsum2::class) text: String,
 ) {
     Text(

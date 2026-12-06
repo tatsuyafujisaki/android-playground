@@ -18,7 +18,7 @@ import com.github.tatsuyafujisaki.androidplayground.R
 
 @Preview
 @Composable
-private fun SingleChoiceSegmentedButtonRowPreview() {
+private fun SingleChoiceSegmentedButtonRowExample() {
     val options =
         listOf(
             painterResource(R.drawable.baseline_home_24) to "Home",
