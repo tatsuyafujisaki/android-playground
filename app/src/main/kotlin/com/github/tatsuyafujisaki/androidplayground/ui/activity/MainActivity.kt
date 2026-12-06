@@ -1,9 +1,9 @@
 package com.github.tatsuyafujisaki.androidplayground.ui.activity
 
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.viewModels
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.padding
@@ -19,42 +19,27 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.lifecycle.lifecycleScope
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.github.tatsuyafujisaki.androidplayground.R
-import com.github.tatsuyafujisaki.androidplayground.data.MyRemoteConfig
-import com.github.tatsuyafujisaki.androidplayground.network.JsonPlaceholderService
 import com.github.tatsuyafujisaki.androidplayground.ui.compose.screen.MainScreen
 import com.github.tatsuyafujisaki.androidplayground.ui.compose.screen.SecondScreen
 import com.github.tatsuyafujisaki.androidplayground.ui.compose.screen.ThirdScreen
-import com.google.firebase.Firebase
-import com.google.firebase.remoteconfig.get
-import com.google.firebase.remoteconfig.remoteConfig
-import com.google.firebase.remoteconfig.remoteConfigSettings
+import com.github.tatsuyafujisaki.androidplayground.ui.viewmodel.MainViewModel
 import dagger.hilt.android.AndroidEntryPoint
-import java.io.IOException
-import javax.inject.Inject
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.tasks.await
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
-import retrofit2.HttpException
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
-    @Inject
-    lateinit var json: Json
-
-    @Inject
-    lateinit var jsonPlaceholderService: JsonPlaceholderService
+    private val viewModel: MainViewModel by viewModels()
 
     @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        viewModel.initialize()
+
         setContent {
             val backStack = rememberNavBackStack(Screen.Main)
             val currentDestination = backStack.lastOrNull() as? Screen
@@ -122,43 +107,6 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
-
-        lifecycleScope.launch {
-            try {
-                jsonPlaceholderService.deleteAlbum(id = 1)
-            } catch (e: IOException) {
-                Log.w(TAG, "Failed to delete the album because of a network error.", e)
-            } catch (e: HttpException) {
-                Log.w(TAG, "Failed to delete the album because of an HTTP error.", e)
-            }
-        }
-
-        lifecycleScope.launch {
-            doRemoteConfigStuff()
-        }
-    }
-
-    private suspend fun doRemoteConfigStuff() {
-        val remoteConfig = Firebase.remoteConfig
-
-        remoteConfig.setConfigSettingsAsync(
-            remoteConfigSettings {
-                minimumFetchIntervalInSeconds = 0
-            },
-        ).await()
-
-        remoteConfig.setDefaultsAsync(R.xml.remote_config_defaults).await()
-
-        try {
-            remoteConfig.fetchAndActivate().await()
-            val myRemoteConfig =
-                json.decodeFromString<MyRemoteConfig>(remoteConfig["my_key"].asString())
-            Log.d(TAG, myRemoteConfig.toString())
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            Log.w(TAG, "Failed to fetch and activate remote config.", e)
-        }
     }
 
     @Serializable
@@ -174,9 +122,5 @@ class MainActivity : ComponentActivity() {
 
         @Serializable
         data object Third : Screen(R.string.third, R.drawable.baseline_account_circle_24)
-    }
-
-    private companion object {
-        const val TAG = "MainActivity"
     }
 }
