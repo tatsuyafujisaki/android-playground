@@ -16,20 +16,18 @@ class CacheInterceptor(
     override fun intercept(chain: Interceptor.Chain): Response {
         val request = chain.request()
         val url = request.url.toString()
-        val cache =
-            cache.filter { (cachedUrl, _, createdAt) ->
+        val cachedResponseJson =
+            cache.firstOrNull { (cachedUrl, _, createdAt) ->
                 cachedUrl == url && isLessThan1HoursOld(createdAt)
-            }.map { (_, responseJson, _) ->
-                responseJson
-            }.firstOrNull()
+            }?.second
 
-        return if (cache != null) {
+        return if (cachedResponseJson != null) {
             Response.Builder()
                 .request(request)
                 .protocol(Protocol.HTTP_2) // You must specify a protocol or the "java.lang.IllegalStateException: protocol == null" error will be thrown.
                 .code(200) // You must specify a code or the "java.lang.IllegalStateException: code < 0: -1" error will be thrown.
                 .message("") // You must specify a message or the "java.lang.IllegalStateException: message == null" will be thrown.
-                .body(cache.toResponseBody())
+                .body(cachedResponseJson.toResponseBody())
                 .build()
         } else {
             chain.proceed(request).apply {
