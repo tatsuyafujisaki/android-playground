@@ -13,7 +13,7 @@ val Context.myPersonProtoDataStore: DataStore<MyPerson> by dataStore(
 object ProtoDataStoreSample {
     suspend fun clear(context: Context) {
         context.myPersonProtoDataStore.updateData {
-            it.toBuilder().clear().build()
+            MyPerson.getDefaultInstance()
         }
     }
 }
