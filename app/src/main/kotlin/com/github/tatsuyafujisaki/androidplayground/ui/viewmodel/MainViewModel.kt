@@ -73,10 +73,10 @@ class MainViewModel @Inject constructor(
         remoteConfig.setDefaultsAsync(R.xml.remote_config_defaults).await()
 
         try {
-            remoteConfig.fetchAndActivate().await()
+            val activated = remoteConfig.fetchAndActivate().await()
             val myRemoteConfig =
                 json.decodeFromString<MyRemoteConfig>(remoteConfig["my_key"].asString())
-            Log.d(TAG, myRemoteConfig.toString())
+            Log.d(TAG, "Remote config activated=$activated: $myRemoteConfig")
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
