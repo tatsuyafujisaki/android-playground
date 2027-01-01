@@ -29,6 +29,14 @@ val keystoreProperties: Properties? =
         }
     }
 
+// https://developer.android.com/build/jdks#toolchain
+// https://kotlinlang.org/docs/gradle-configure-project.html#gradle-java-toolchains-support
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
 android {
     namespace = "com.github.tatsuyafujisaki.androidplayground"
     compileSdk {
@@ -37,9 +45,6 @@ android {
                 minorApiLevel = libs.versions.compile.sdk.minor.get().toInt()
             }
     }
-    // https://developer.android.com/build/jdks#toolchain
-    // https://kotlinlang.org/docs/gradle-configure-project.html#gradle-java-toolchains-support
-    java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
     defaultConfig {
         applicationId = "com.github.tatsuyafujisaki.androidplayground"
