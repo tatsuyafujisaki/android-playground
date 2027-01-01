@@ -14,7 +14,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.github.tatsuyafujisaki.androidplayground.R
 
-private fun Modifier.mask1() = this then Modifier.drawWithCache {
+private fun Modifier.mask1() = drawWithCache {
     onDrawWithContent {
         drawContent()
         drawRect(
@@ -24,7 +24,7 @@ private fun Modifier.mask1() = this then Modifier.drawWithCache {
     }
 }
 
-private fun Modifier.mask2() = this then Modifier.drawWithCache {
+private fun Modifier.mask2() = drawWithCache {
     onDrawWithContent {
         drawContent()
         drawRect(
