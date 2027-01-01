@@ -92,7 +92,6 @@ dependencies {
     implementation(libs.about.libraries.compose)
     implementation(libs.activity.compose)
     implementation(libs.appfunctions)
-    implementation(libs.appfunctions.service)
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
     implementation(libs.compose.material3.adaptive.navigation3)
