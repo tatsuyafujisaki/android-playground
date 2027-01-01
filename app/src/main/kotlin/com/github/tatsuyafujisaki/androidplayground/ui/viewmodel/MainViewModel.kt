@@ -3,6 +3,7 @@ package com.github.tatsuyafujisaki.androidplayground.ui.viewmodel
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.github.tatsuyafujisaki.androidplayground.BuildConfig
 import com.github.tatsuyafujisaki.androidplayground.R
 import com.github.tatsuyafujisaki.androidplayground.data.MyRemoteConfig
 import com.github.tatsuyafujisaki.androidplayground.network.JsonPlaceholderService
@@ -61,11 +62,13 @@ class MainViewModel @Inject constructor(
     private suspend fun fetchRemoteConfig() {
         val remoteConfig = Firebase.remoteConfig
 
-        remoteConfig.setConfigSettingsAsync(
-            remoteConfigSettings {
-                minimumFetchIntervalInSeconds = 0
-            },
-        ).await()
+        if (BuildConfig.DEBUG) {
+            remoteConfig.setConfigSettingsAsync(
+                remoteConfigSettings {
+                    minimumFetchIntervalInSeconds = 0
+                },
+            ).await()
+        }
 
         remoteConfig.setDefaultsAsync(R.xml.remote_config_defaults).await()
 
