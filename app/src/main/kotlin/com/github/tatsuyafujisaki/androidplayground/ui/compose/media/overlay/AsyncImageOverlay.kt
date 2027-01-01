@@ -2,6 +2,7 @@ package com.github.tatsuyafujisaki.androidplayground.ui.compose.media.overlay
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -20,19 +21,23 @@ fun AsyncImageOverlay(
     maskAlpha: Float,
     modifier: Modifier = Modifier,
 ) {
-    AsyncImage(
-        model = url,
-        contentDescription = null,
+    Box(
         modifier = modifier,
-        contentScale = ContentScale.Crop,
-    )
-    Image(
-        painter = painterResource(id = mask),
-        contentDescription = null,
-        modifier = modifier,
-        contentScale = ContentScale.Crop,
-        alpha = maskAlpha,
-    )
+        propagateMinConstraints = true,
+    ) {
+        AsyncImage(
+            model = url,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+        )
+        Image(
+            painter = painterResource(id = mask),
+            contentDescription = null,
+            modifier = Modifier.matchParentSize(),
+            contentScale = ContentScale.Crop,
+            alpha = maskAlpha,
+        )
+    }
 }
 
 @Preview
