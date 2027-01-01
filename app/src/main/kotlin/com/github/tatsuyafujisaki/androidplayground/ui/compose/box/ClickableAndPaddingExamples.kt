@@ -13,8 +13,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
-private val innerSize = 8.dp
-private val outerSize = 32.dp
+private val INNER_SIZE = 8.dp
+private val OUTER_SIZE = 32.dp
 
 // How does the order of clickable() and padding() affect the touch target?
 // If clickable() is called before padding() in a Modifier's method chain, the padding is clickable.
@@ -27,8 +27,8 @@ private fun ClickableAndPaddingExample1() {
         modifier = Modifier
             .background(color = Color.Magenta)
             .clickable {}
-            .padding(all = innerSize)
-            .size(size = outerSize),
+            .padding(all = INNER_SIZE)
+            .size(size = OUTER_SIZE),
         contentAlignment = Alignment.Center,
     ) {
         Text(text = "1")
@@ -41,9 +41,9 @@ private fun ClickableAndPaddingExample2() {
     Box(
         modifier = Modifier
             .background(color = Color.Magenta)
-            .padding(all = innerSize)
+            .padding(all = INNER_SIZE)
             .clickable {}
-            .size(size = outerSize),
+            .size(size = OUTER_SIZE),
         contentAlignment = Alignment.Center,
     ) {
         Text(text = "2")

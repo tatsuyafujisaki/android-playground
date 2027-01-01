@@ -23,7 +23,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val lineBreakOptions = listOf(
+private val LINE_BREAK_OPTIONS = listOf(
     "Simple" to LineBreak.Simple,
     "Paragraph" to LineBreak.Paragraph,
     "Heading" to LineBreak.Heading,
@@ -38,8 +38,8 @@ private val lineBreakOptions = listOf(
  * https://github.com/androidx/androidx/blob/androidx-main/compose/foundation/foundation/integration-tests/foundation-demos/src/main/java/androidx/compose/foundation/demos/text/LineBreakDemo.kt
  * https://developer.android.com/reference/kotlin/androidx/compose/ui/text/style/LineBreak
  */
-private const val demoText = "This is an example text\n今日は自由が丘で焼き鳥を食べます。"
-private val presetNameStyle = SpanStyle(fontWeight = FontWeight.Bold, fontSize = 16.sp)
+private const val DEMO_TEXT = "This is an example text\n今日は自由が丘で焼き鳥を食べます。"
+private val PRESET_NAME_STYLE = SpanStyle(fontWeight = FontWeight.Bold, fontSize = 16.sp)
 
 @Preview
 @Composable
@@ -62,14 +62,14 @@ private fun TextLineBreakingExample() {
                 .padding(horizontal = 5.dp)
                 .border(1.dp, Color.Gray)
 
-            lineBreakOptions.forEach { (presetName, preset) ->
+            LINE_BREAK_OPTIONS.forEach { (presetName, preset) ->
                 Text(
                     text = buildAnnotatedString {
-                        withStyle(presetNameStyle) {
+                        withStyle(PRESET_NAME_STYLE) {
                             append(presetName)
                             append(":\n")
                         }
-                        append(demoText)
+                        append(DEMO_TEXT)
                     }, style = TextStyle(
                         lineBreak = preset, fontSize = sliderState.value.sp
                     ), modifier = textModifier.weight(1f)

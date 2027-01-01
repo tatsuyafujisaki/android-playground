@@ -12,8 +12,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
-private val innerSize = 8.dp
-private val outerSize = 32.dp
+private val INNER_SIZE = 8.dp
+private val OUTER_SIZE = 32.dp
 
 // How does the order of padding() and size() affect the overall size?
 // If size() is called before padding() in a Modifier's method chain, the total size is size.
@@ -28,7 +28,7 @@ private val outerSize = 32.dp
 private fun BackgroundAndSizeExample() {
     Box(
         modifier = Modifier
-            .size(size = outerSize)
+            .size(size = OUTER_SIZE)
             .background(color = Color.Magenta),
         contentAlignment = Alignment.Center,
     ) {
@@ -43,8 +43,8 @@ private fun BackgroundAndPaddingAndSizeExample1() {
     Box(
         modifier = Modifier
             .background(color = Color.Cyan)
-            .padding(all = innerSize)
-            .size(size = outerSize),
+            .padding(all = INNER_SIZE)
+            .size(size = OUTER_SIZE),
         contentAlignment = Alignment.Center,
     ) {
         Text(text = "1")
@@ -58,8 +58,8 @@ private fun BackgroundAndPaddingAndSizeExample2() {
     Box(
         modifier = Modifier
             .background(color = Color.Cyan)
-            .size(size = outerSize)
-            .padding(all = innerSize),
+            .size(size = OUTER_SIZE)
+            .padding(all = INNER_SIZE),
         contentAlignment = Alignment.Center,
     ) {
         Text(text = "2")
@@ -72,9 +72,9 @@ private fun BackgroundAndPaddingAndSizeExample2() {
 private fun BackgroundAndPaddingAndSizeExample3() {
     Box(
         modifier = Modifier
-            .padding(all = innerSize)
+            .padding(all = INNER_SIZE)
             .background(color = Color.Cyan)
-            .size(size = outerSize),
+            .size(size = OUTER_SIZE),
         contentAlignment = Alignment.Center,
     ) {
         Text(text = "3")
@@ -87,8 +87,8 @@ private fun BackgroundAndPaddingAndSizeExample3() {
 private fun BackgroundAndPaddingAndSizeExample4() {
     Box(
         modifier = Modifier
-            .padding(all = innerSize)
-            .size(size = outerSize)
+            .padding(all = INNER_SIZE)
+            .size(size = OUTER_SIZE)
             .background(color = Color.Cyan),
         contentAlignment = Alignment.Center,
     ) {
@@ -102,9 +102,9 @@ private fun BackgroundAndPaddingAndSizeExample4() {
 private fun BackgroundAndPaddingAndSizeExample5() {
     Box(
         modifier = Modifier
-            .size(size = outerSize)
+            .size(size = OUTER_SIZE)
             .background(color = Color.Cyan)
-            .padding(all = innerSize),
+            .padding(all = INNER_SIZE),
         contentAlignment = Alignment.Center,
     ) {
         Text(text = "5")
@@ -117,8 +117,8 @@ private fun BackgroundAndPaddingAndSizeExample5() {
 private fun BackgroundAndPaddingAndSizeExample6() {
     Box(
         modifier = Modifier
-            .size(size = outerSize)
-            .padding(all = innerSize)
+            .size(size = OUTER_SIZE)
+            .padding(all = INNER_SIZE)
             .background(color = Color.Cyan),
         contentAlignment = Alignment.Center,
     ) {
