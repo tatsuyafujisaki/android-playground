@@ -19,7 +19,7 @@ import com.github.tatsuyafujisaki.androidplayground.R
 private fun MultiChoiceSegmentedButtonRowExample() {
     val options =
         listOf(
-            painterResource(R.drawable.baseline_home_24) to "Home",
+            painterResource(R.drawable.home_24) to "Home",
             painterResource(R.drawable.favorite_24) to "Heart",
             painterResource(R.drawable.star_24) to "Star",
         )

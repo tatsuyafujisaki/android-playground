@@ -23,7 +23,7 @@ private fun WeightedRowExample(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Icon(
-            painter = painterResource(R.drawable.baseline_home_24),
+            painter = painterResource(R.drawable.home_24),
             contentDescription = null,
         )
         Text(

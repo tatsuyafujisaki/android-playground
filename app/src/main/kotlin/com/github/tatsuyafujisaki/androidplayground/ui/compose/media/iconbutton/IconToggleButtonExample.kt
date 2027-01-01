@@ -22,7 +22,7 @@ private fun IconToggleButtonExample() {
         onCheckedChange = { checked = it },
     ) {
         Icon(
-            painter = painterResource(if (checked) R.drawable.favorite_24 else R.drawable.favorite_border_24),
+            painter = painterResource(if (checked) R.drawable.favorite_filled_24 else R.drawable.favorite_24),
             contentDescription = null,
             tint = Color.Red,
         )

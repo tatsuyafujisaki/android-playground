@@ -115,12 +115,12 @@ class MainActivity : ComponentActivity() {
         @param:DrawableRes val iconId: Int,
     ) : NavKey {
         @Serializable
-        data object Main : Screen(R.string.main, R.drawable.baseline_home_24)
+        data object Main : Screen(R.string.main, R.drawable.home_24)
 
         @Serializable
-        data object Second : Screen(R.string.second, R.drawable.baseline_explore_24)
+        data object Second : Screen(R.string.second, R.drawable.explore_24)
 
         @Serializable
-        data object Third : Screen(R.string.third, R.drawable.baseline_account_circle_24)
+        data object Third : Screen(R.string.third, R.drawable.account_circle_24)
     }
 }
