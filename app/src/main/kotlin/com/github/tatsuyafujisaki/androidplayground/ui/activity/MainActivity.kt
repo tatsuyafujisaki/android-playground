@@ -42,12 +42,6 @@ class MainActivity : ComponentActivity() {
             val backStack = rememberNavBackStack(Screen.Main)
             val currentDestination = backStack.lastOrNull() as? Screen
 
-            val items = listOf(
-                Screen.Main,
-                Screen.Second,
-                Screen.Third,
-            )
-
             MaterialTheme {
                 Scaffold(
                     topBar = {
@@ -65,7 +59,7 @@ class MainActivity : ComponentActivity() {
                     },
                     bottomBar = {
                         NavigationBar {
-                            items.forEach { screen ->
+                            NAVIGATION_ITEMS.forEach { screen ->
                                 NavigationBarItem(
                                     icon = {
                                         Icon(
@@ -120,5 +114,13 @@ class MainActivity : ComponentActivity() {
 
         @Serializable
         data object Third : Screen(R.string.third, R.drawable.account_circle_24)
+    }
+
+    companion object {
+        private val NAVIGATION_ITEMS = listOf(
+            Screen.Main,
+            Screen.Second,
+            Screen.Third,
+        )
     }
 }
