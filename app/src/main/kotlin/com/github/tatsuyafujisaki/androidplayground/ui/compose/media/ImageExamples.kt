@@ -24,7 +24,7 @@ private fun ImageExample1() {
 
 @Preview
 @Composable
-private fun IconExample2() {
+private fun ImageExample2() {
     Image(
         painter = painterResource(id = R.drawable.ic_android_robot),
         contentDescription = null,

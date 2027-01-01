@@ -9,12 +9,12 @@ import androidx.compose.ui.Modifier
 
 @Composable
 fun LazyGridExample(modifier: Modifier = Modifier) {
-    val lazyListState = rememberLazyGridState()
+    val lazyGridState = rememberLazyGridState()
 
     LazyVerticalGrid(
         columns = GridCells.Fixed(count = 3),
         modifier = modifier,
-        state = lazyListState
+        state = lazyGridState
     ) {
         item(span = { GridItemSpan(maxCurrentLineSpan) }) {
         }

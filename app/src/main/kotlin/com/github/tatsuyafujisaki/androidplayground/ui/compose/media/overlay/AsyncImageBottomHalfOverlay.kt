@@ -49,7 +49,7 @@ fun AsyncImageBottomHalfOverlay(
 
 @Preview
 @Composable
-private fun AsyncImageLowerAreaOverlayPreview() {
+private fun AsyncImageBottomHalfOverlayPreview() {
     AsyncImageBottomHalfOverlay(
         url = RandomImage.getUrl(),
         mask = R.drawable.solid_yellow,
