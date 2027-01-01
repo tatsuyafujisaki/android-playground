@@ -2,44 +2,54 @@ package com.github.tatsuyafujisaki.androidplayground.sample.datastore
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.preferencesDataStore
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.flow.first
+import java.io.IOException
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 
-val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
+val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
+    name = "settings",
+    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+)
 
 object PreferencesDataStoreSample {
-    suspend fun <T> get(
+    fun <T> get(
         context: Context,
         key: Preferences.Key<T>,
         defaultValue: T,
-    ) = context.dataStore.data.map { it[key] ?: defaultValue }.first()
+    ): Flow<T> = context.dataStore.data
+        .catch {
+            if (it is IOException) {
+                emit(emptyPreferences())
+            } else {
+                throw it
+            }
+        }
+        .map { it[key] ?: defaultValue }
 
     suspend fun <T> set(
         context: Context,
         key: Preferences.Key<T>,
         value: T,
-    ) = try {
+    ): Boolean = try {
         context.dataStore.edit { it[key] = value }
         true
-    } catch (e: CancellationException) {
-        throw e
-    } catch (_: Exception) {
+    } catch (_: IOException) {
         false
     }
 
     suspend fun <T> remove(
         context: Context,
         key: Preferences.Key<T>,
-    ) = try {
+    ): Boolean = try {
         context.dataStore.edit { it.remove(key) }
         true
-    } catch (e: CancellationException) {
-        throw e
-    } catch (_: Exception) {
+    } catch (_: IOException) {
         false
     }
 }
