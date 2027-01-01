@@ -1,5 +1,6 @@
 package com.github.tatsuyafujisaki.androidplayground.ui.compose.modifier
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
@@ -22,19 +23,17 @@ import com.github.tatsuyafujisaki.androidplayground.R
  * @see [Stack Overflow](https://stackoverflow.com/a/73821217/10867055)
  */
 @Composable
-private fun Modifier.repeatedTiles(): Modifier {
-    val imageBitmap = ImageBitmap.imageResource(id = R.drawable.ichimatsu)
-    val shaderBrush =
-        remember(imageBitmap) {
-            ShaderBrush(
-                ImageShader(
-                    image = imageBitmap,
-                    tileModeX = TileMode.Repeated,
-                    tileModeY = TileMode.Repeated,
-                ),
-            )
-        }
-    return background(shaderBrush)
+private fun rememberRepeatedTileBrush(@DrawableRes id: Int): ShaderBrush {
+    val imageBitmap = ImageBitmap.imageResource(id = id)
+    return remember(imageBitmap) {
+        ShaderBrush(
+            ImageShader(
+                image = imageBitmap,
+                tileModeX = TileMode.Repeated,
+                tileModeY = TileMode.Repeated,
+            ),
+        )
+    }
 }
 
 @Preview
@@ -42,7 +41,7 @@ private fun Modifier.repeatedTiles(): Modifier {
 private fun RepeatedTileSpacerPreview() {
     Spacer(
         Modifier
-            .repeatedTiles()
+            .background(rememberRepeatedTileBrush(id = R.drawable.ichimatsu))
             .fillMaxSize(),
     )
 }
@@ -52,7 +51,7 @@ private fun RepeatedTileSpacerPreview() {
 private fun RepeatedTileBoxPreview() {
     Box(
         modifier = Modifier
-            .repeatedTiles()
+            .background(rememberRepeatedTileBrush(id = R.drawable.ichimatsu))
             .fillMaxSize(),
         contentAlignment = Alignment.Center,
     ) {
