@@ -26,8 +26,7 @@ fun FullscreenDialogExample(
         properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
         Box(
-            modifier =
-            modifier
+            modifier = modifier
                 .background(Color.White)
                 .fillMaxSize(),
             contentAlignment = Alignment.Center,

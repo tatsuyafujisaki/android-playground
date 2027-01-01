@@ -17,8 +17,7 @@ import androidx.compose.ui.unit.dp
 private fun PaddingAndHeightExample1() {
     Box(
         // Total size including padding is 200x200.
-        modifier =
-        Modifier
+        modifier = Modifier
             .padding(50.dp)
             .size(100.dp)
             .background(Color.LightGray),
@@ -33,8 +32,7 @@ private fun PaddingAndHeightExample1() {
 private fun PaddingAndHeightExample2() {
     Box(
         // Total size including padding is 100x100.
-        modifier =
-        Modifier
+        modifier = Modifier
             .size(100.dp)
             .padding(50.dp)
             .background(Color.LightGray),

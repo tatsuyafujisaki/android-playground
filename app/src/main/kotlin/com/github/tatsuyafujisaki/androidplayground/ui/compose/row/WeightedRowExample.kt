@@ -28,8 +28,7 @@ private fun WeightedRowExample(
         )
         Text(
             text = text,
-            modifier =
-            Modifier
+            modifier = Modifier
                 .align(CenterVertically)
                 .weight(1f),
             overflow = TextOverflow.Ellipsis,

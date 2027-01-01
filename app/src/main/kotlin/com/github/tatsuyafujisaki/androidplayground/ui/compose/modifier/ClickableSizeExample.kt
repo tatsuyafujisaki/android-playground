@@ -25,8 +25,7 @@ private fun ClickableSizeExample() {
     Column {
         Text(
             text = "Click me!",
-            modifier =
-            Modifier
+            modifier = Modifier
                 .background(Red)
                 .clickable {
                     Log.d("Here!", "Clicked!")
@@ -36,8 +35,7 @@ private fun ClickableSizeExample() {
         MyDivider()
         Text(
             text = "Click me!",
-            modifier =
-            Modifier
+            modifier = Modifier
                 .background(Red)
                 .fillMaxWidth()
                 .clickable {

@@ -51,8 +51,7 @@ private fun RepeatedTileSpacerExample() {
 @Composable
 private fun RepeatedTileBoxPreview() {
     Box(
-        modifier =
-        Modifier
+        modifier = Modifier
             .repeatedTiles()
             .fillMaxSize(),
         contentAlignment = Alignment.Center,

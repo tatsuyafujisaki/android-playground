@@ -24,13 +24,11 @@ fun OutlinedButtonExample(
         onClick = onClick,
         modifier = modifier.fillMaxWidth(),
         enabled = enabled,
-        border =
-        BorderStroke(
+        border = BorderStroke(
             width = 4.dp,
             color = Color.Red,
         ),
-        colors =
-        ButtonDefaults.buttonColors(
+        colors = ButtonDefaults.buttonColors(
             containerColor = Color.White,
             disabledContainerColor = Color.Gray,
         ),

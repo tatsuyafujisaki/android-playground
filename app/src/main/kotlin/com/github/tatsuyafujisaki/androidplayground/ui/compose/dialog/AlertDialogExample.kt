@@ -35,22 +35,19 @@ fun AlertDialogExample(
             }
         },
         modifier = modifier,
-        dismissButton =
-        dismissButtonText?.let {
+        dismissButton = dismissButtonText?.let {
             {
                 TextButton(onClick = onDismissRequest) {
                     Text(it)
                 }
             }
         },
-        title =
-        title?.let {
+        title = title?.let {
             {
                 Text(it)
             }
         },
-        text =
-        text?.let {
+        text = text?.let {
             {
                 Text(it)
             }
