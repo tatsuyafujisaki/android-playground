@@ -1,6 +1,5 @@
 package com.github.tatsuyafujisaki.androidplayground.ui.compose.webview
 
-import androidx.compose.foundation.clickable
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -34,11 +33,12 @@ fun WebViewTopBar(
         },
         modifier = modifier,
         navigationIcon = {
-            Icon(
-                painter = painterResource(R.drawable.close_24),
-                contentDescription = null,
-                modifier = Modifier.clickable(onClick = onNavigationIconClick),
-            )
+            IconButton(onClick = onNavigationIconClick) {
+                Icon(
+                    painter = painterResource(R.drawable.close_24),
+                    contentDescription = null,
+                )
+            }
         },
         actions = {
             IconButton(
