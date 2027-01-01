@@ -1,13 +1,17 @@
 package com.github.tatsuyafujisaki.androidplayground.ui.compose.lazy
 
 import android.util.Log
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
-fun LazyListExample() {
+fun LazyListExample(modifier: Modifier = Modifier) {
     val lazyListState = rememberLazyListState()
 
     LaunchedEffect(lazyListState) {
@@ -21,4 +25,22 @@ fun LazyListExample() {
             Log.d("👀", "firstVisibleItemScrollOffset = $it")
         }
     }
+
+    LazyColumn(
+        modifier = modifier,
+        state = lazyListState,
+    ) {
+        items(
+            count = 100,
+            key = { it },
+        ) {
+            Text(text = "Item $it")
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun LazyListExamplePreview() {
+    LazyListExample()
 }
