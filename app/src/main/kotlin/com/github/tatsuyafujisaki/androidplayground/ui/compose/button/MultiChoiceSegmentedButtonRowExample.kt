@@ -7,7 +7,7 @@ import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateSetOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -23,7 +23,7 @@ private fun MultiChoiceSegmentedButtonRowExample() {
             painterResource(R.drawable.favorite_24) to "Heart",
             painterResource(R.drawable.star_24) to "Star",
         )
-    val selectedIndices = remember { mutableStateListOf<Int>() }
+    val selectedIndices = remember { mutableStateSetOf<Int>() }
     MultiChoiceSegmentedButtonRow {
         options.forEachIndexed { index, (painter, text) ->
             SegmentedButton(
