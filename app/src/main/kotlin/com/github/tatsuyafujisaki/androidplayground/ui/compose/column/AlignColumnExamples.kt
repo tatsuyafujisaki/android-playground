@@ -11,7 +11,7 @@ import androidx.compose.ui.tooling.preview.Preview
 
 @Preview(showBackground = true)
 @Composable
-private fun AlignColumnExample1(onClick: (() -> Unit)? = null) {
+private fun AlignColumnExample1() {
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -24,7 +24,7 @@ private fun AlignColumnExample1(onClick: (() -> Unit)? = null) {
 
 @Preview(showBackground = true)
 @Composable
-private fun AlignColumnExample2(onClick: (() -> Unit)? = null) {
+private fun AlignColumnExample2() {
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(text = "🍎", modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Start)
         Text(text = "🍏", modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
