@@ -52,8 +52,7 @@ https://kotlinlang.org/docs/gradle-configure-project.html#gradle-java-toolchains
 
 https://kotlinlang.org/docs/gradle-configure-project.html#gradle-java-toolchains-support
 
-## Setting `sourceCompatibility` and
-`targetCompatibility` does not enforce which JDK Gradle itself runs with.
+## Setting `sourceCompatibility` and `targetCompatibility` does not enforce which JDK Gradle itself runs with.
 
 > Setting sourceCompatibility and targetCompatibility tells the Java compiler to produce bytecode
 > compatible with a specific Java version but does not enforce which JDK Gradle itself runs with:
