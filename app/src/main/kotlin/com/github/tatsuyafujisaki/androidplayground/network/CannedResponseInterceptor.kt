@@ -1,9 +1,12 @@
 package com.github.tatsuyafujisaki.androidplayground.network
 
 import okhttp3.Interceptor
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Protocol
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
+
+private val JSON_MEDIA_TYPE = "application/json".toMediaType()
 
 class CannedResponseInterceptor : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
@@ -24,7 +27,7 @@ class CannedResponseInterceptor : Interceptor {
                 .protocol(Protocol.HTTP_2) // You must specify a protocol or the "java.lang.IllegalStateException: protocol == null" error will be thrown.
                 .code(200) // You must specify a code or the "java.lang.IllegalStateException: code < 0: -1" error will be thrown.
                 .message("") // You must specify a message or the "java.lang.IllegalStateException: message == null" will be thrown.
-                .body(cannedResponse.toResponseBody()).build()
+                .body(cannedResponse.toResponseBody(JSON_MEDIA_TYPE)).build()
         } else {
             chain.proceed(request)
         }

@@ -3,9 +3,12 @@ package com.github.tatsuyafujisaki.androidplayground.network
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.TimeMark
 import okhttp3.Interceptor
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Protocol
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
+
+private val JSON_MEDIA_TYPE = "application/json".toMediaType()
 
 // Consider using OkHttp's built-in cache, instead.
 // https://lysine.dev/okhttp/recipes/#response-caching-kt-java
@@ -27,7 +30,7 @@ class CacheInterceptor(
                 .protocol(Protocol.HTTP_2) // You must specify a protocol or the "java.lang.IllegalStateException: protocol == null" error will be thrown.
                 .code(200) // You must specify a code or the "java.lang.IllegalStateException: code < 0: -1" error will be thrown.
                 .message("") // You must specify a message or the "java.lang.IllegalStateException: message == null" will be thrown.
-                .body(cachedResponseJson.toResponseBody())
+                .body(cachedResponseJson.toResponseBody(JSON_MEDIA_TYPE))
                 .build()
         } else {
             chain.proceed(request).apply {
