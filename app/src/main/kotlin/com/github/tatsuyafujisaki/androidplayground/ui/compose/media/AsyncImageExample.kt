@@ -32,13 +32,13 @@ private const val URL = "https://placehold.co/400/png"
 
 @Preview
 @Composable
-private fun OnlineImageExamplePreview() {
+private fun AsyncImageExamplePreview() {
     AsyncImageExample(url = URL)
 }
 
 @Preview
 @Composable
-private fun OnlineCircularImageExamplePreview() {
+private fun CircularAsyncImageExamplePreview() {
     AsyncImageExample(
         url = URL,
         circle = true,
@@ -47,7 +47,7 @@ private fun OnlineCircularImageExamplePreview() {
 
 @Preview
 @Composable
-private fun OnlineBorderedImageExamplePreview() {
+private fun BorderedAsyncImageExamplePreview() {
     AsyncImageExample(
         url = URL,
         border = BorderStroke(width = 8.dp, color = Color.Red),
@@ -56,7 +56,7 @@ private fun OnlineBorderedImageExamplePreview() {
 
 @Preview
 @Composable
-private fun OnlineCircularBorderedImageExamplePreview() {
+private fun CircularBorderedAsyncImageExamplePreview() {
     AsyncImageExample(
         url = URL,
         circle = true,

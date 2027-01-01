@@ -33,7 +33,7 @@ private fun CircleBorderImageExample(
 
 @Preview
 @Composable
-private fun NonBorderedImageExamplePreview(
+private fun CircleBorderImageExamplePreview(
     @PreviewParameter(BooleanProvider::class) circle: Boolean,
 ) {
     CircleBorderImageExample(
@@ -45,7 +45,7 @@ private fun NonBorderedImageExamplePreview(
 
 @Preview
 @Composable
-private fun BorderedImageExamplePreview(
+private fun CircleBorderImageExampleWithBorderPreview(
     @PreviewParameter(BooleanProvider::class) circle: Boolean,
 ) {
     CircleBorderImageExample(
