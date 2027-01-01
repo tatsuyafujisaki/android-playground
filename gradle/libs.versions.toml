@@ -33,7 +33,6 @@ room = "+" # https://developer.android.com/jetpack/androidx/releases/room
 
 [libraries]
 about-libraries-compose = { group = "com.mikepenz", name = "aboutlibraries-compose-m3", version.ref = "about-libraries" }
-about-libraries-core = { group = "com.mikepenz", name = "aboutlibraries-core", version.ref = "about-libraries" }
 activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activity" }
 appfunctions = { group = "androidx.appfunctions", name = "appfunctions", version.ref = "appfunctions" }
 appfunctions-compiler = { group = "androidx.appfunctions", name = "appfunctions-compiler", version.ref = "appfunctions" }

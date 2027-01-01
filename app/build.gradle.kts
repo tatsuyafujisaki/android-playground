@@ -85,7 +85,6 @@ android {
 dependencies {
     debugImplementation(libs.ui.tooling)
     implementation(libs.about.libraries.compose)
-    implementation(libs.about.libraries.core)
     implementation(libs.activity.compose)
     implementation(libs.appfunctions)
     implementation(libs.appfunctions.service)
