@@ -7,10 +7,9 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.nonCancellable
 
 object LifecycleSample {
     object RepeatOnLifecycle {
@@ -25,7 +24,7 @@ object LifecycleSample {
                     onStart()
                     awaitCancellation()
                 } finally {
-                    withContext(NonCancellable) {
+                    nonCancellable {
                         onCompletion()
                     }
                 }
