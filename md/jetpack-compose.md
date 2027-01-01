@@ -19,9 +19,9 @@
 
 How does the order of `padding()` and `size()` affect the overall size?
 
-- If `size()` is called before `padding()` in a Modifier's method chain, the total size is padding +
-  size.
-- If `padding()` is called before `size()` in a Modifier's method chain, the total size is size.
+- If `size()` is called before `padding()` in a Modifier's method chain, the total size is size.
+- If `padding()` is called before `size()` in a Modifier's method chain, the total size is
+  size + 2 * padding.
 
 How does the order of background() and padding() affect where to color?
 
@@ -62,8 +62,8 @@ Google recommends specifying a `key` in `items` in LazyColumn. The benefits are 
 Here is the explanation of the code snippet inside the following URL.
 
 ```kotlin
-val pagerState = rememberPagerState()
-HorizontalPager(pageCount = 4, state = pagerState) { page ->
+val pagerState = rememberPagerState(pageCount = { 4 })
+HorizontalPager(state = pagerState) { page ->
     Card(
         Modifier
             .size(200.dp)
