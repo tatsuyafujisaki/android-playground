@@ -1,5 +1,6 @@
 package com.github.tatsuyafujisaki.androidplayground.ui.compose.modifier
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.RadioButton
@@ -26,7 +27,7 @@ private fun OnSizeChangedExample() {
         modifier = Modifier.onSizeChanged { size: IntSize ->
             val widthInDp = with(density) { size.width.toDp() }
             val heightInDp = with(density) { size.height.toDp() }
-            println("Text size in dp: $widthInDp x $heightInDp")
+            Log.d("👀", "Text size in dp: $widthInDp x $heightInDp")
         }
     )
 }

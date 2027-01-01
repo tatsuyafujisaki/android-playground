@@ -21,7 +21,6 @@ import kotlinx.coroutines.flow.flow
  * }
  * ```
  */
-@Suppress("unused")
 fun countDownFlow(total: Duration, interval: Duration): Flow<Duration> {
     require(interval.isPositive()) { "interval must be positive." }
     return flow {

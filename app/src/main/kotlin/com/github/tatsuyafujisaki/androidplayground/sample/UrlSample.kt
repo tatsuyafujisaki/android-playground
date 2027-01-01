@@ -12,9 +12,8 @@ import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
  *
  * https://developer.android.com/reference/android/net/Uri
  * https://developer.android.com/reference/java/net/URL
- * https://square.github.io/okhttp/5.x/okhttp/okhttp3/-http-url/
+ * https://lysine.dev/okhttp/5.x/okhttp/okhttp3/-http-url/
  */
-@Suppress("unused")
 object UrlSample {
     object AndroidNetUri {
         fun convertToUri(url: String) = url.toUri()

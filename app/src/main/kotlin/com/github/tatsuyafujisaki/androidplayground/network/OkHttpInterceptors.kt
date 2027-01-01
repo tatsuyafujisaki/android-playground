@@ -39,7 +39,7 @@ fun OkHttpClient.Builder.addPeekingRequestInterceptor() = addInterceptor {
         val httpUrl = request.url
 
         Log.d("👀request", request.toString())
-        Log.d("👀request > url ", httpUrl.toString())
+        Log.d("👀request > url", httpUrl.toString())
         Log.d("👀request > url > encodedPath", httpUrl.encodedPath)
         Log.d("👀request > url > pathSegments", httpUrl.pathSegments.toString())
         Log.d(
@@ -74,7 +74,7 @@ fun OkHttpClient.Builder.addPeekingResponseInterceptor(
     // Don't call "response.body?.string()".
     // It will cause the "java.lang.IllegalStateException: closed" error because ...
     // > The response body can be consumed only once.
-    // https://square.github.io/okhttp/5.x/okhttp/okhttp3/-response-body/
+    // https://lysine.dev/okhttp/5.x/okhttp/okhttp3/-response-body/
     Log.d("👀response > body", response.peekBody(maxPeekBytes).string())
     response
 }

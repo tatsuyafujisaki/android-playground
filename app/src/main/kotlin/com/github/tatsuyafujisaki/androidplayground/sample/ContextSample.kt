@@ -1,5 +1,3 @@
-@file:Suppress("unused")
-
 package com.github.tatsuyafujisaki.androidplayground.sample
 
 import android.content.Context

@@ -2,7 +2,6 @@ package com.github.tatsuyafujisaki.androidplayground.sample
 
 import kotlin.random.Random
 
-@Suppress("unused")
 object RandomImage {
     fun getUrl(sizeInPixel: Int = 1_000) =
         "https://picsum.photos/$sizeInPixel?random=${Random.nextInt()}"
