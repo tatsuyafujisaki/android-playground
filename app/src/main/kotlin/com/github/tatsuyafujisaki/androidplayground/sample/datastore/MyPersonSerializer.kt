@@ -2,7 +2,6 @@ package com.github.tatsuyafujisaki.androidplayground.sample.datastore
 
 import androidx.datastore.core.CorruptionException
 import androidx.datastore.core.Serializer
-import com.github.tatsuyafujisaki.androidplayground.MyPerson
 import com.google.protobuf.InvalidProtocolBufferException
 import java.io.InputStream
 import java.io.OutputStream
