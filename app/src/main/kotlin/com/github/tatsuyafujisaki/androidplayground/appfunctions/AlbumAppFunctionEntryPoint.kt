@@ -5,7 +5,7 @@ import androidx.appfunctions.AppFunctionService
 import androidx.appfunctions.AppFunctionServiceEntryPoint
 import com.github.tatsuyafujisaki.androidplayground.data.Album
 import com.github.tatsuyafujisaki.androidplayground.data.AlbumToPost
-import com.github.tatsuyafujisaki.androidplayground.hilt.AppFunctionEntryPoint as HiltAppFunctionEntryPoint
+import com.github.tatsuyafujisaki.androidplayground.hilt.HiltAppFunctionEntryPoint
 import com.github.tatsuyafujisaki.androidplayground.network.JsonPlaceholderService
 import dagger.hilt.EntryPoints
 
