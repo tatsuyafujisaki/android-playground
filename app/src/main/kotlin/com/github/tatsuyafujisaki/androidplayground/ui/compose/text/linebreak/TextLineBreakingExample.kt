@@ -30,8 +30,8 @@ private val LINE_BREAK_OPTIONS = listOf(
     "Custom" to LineBreak(
         strategy = LineBreak.Strategy.Balanced,
         strictness = LineBreak.Strictness.Strict,
-        wordBreak = LineBreak.WordBreak.Phrase
-    )
+        wordBreak = LineBreak.WordBreak.Phrase,
+    ),
 )
 
 /**
@@ -70,9 +70,12 @@ private fun TextLineBreakingExample() {
                             append(":\n")
                         }
                         append(DEMO_TEXT)
-                    }, style = TextStyle(
-                        lineBreak = preset, fontSize = sliderState.value.sp
-                    ), modifier = textModifier.weight(1f)
+                    },
+                    modifier = textModifier.weight(1f),
+                    style = TextStyle(
+                        fontSize = sliderState.value.sp,
+                        lineBreak = preset,
+                    ),
                 )
             }
         }

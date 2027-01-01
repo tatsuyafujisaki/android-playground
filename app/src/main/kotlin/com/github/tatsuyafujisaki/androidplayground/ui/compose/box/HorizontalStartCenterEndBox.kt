@@ -16,8 +16,8 @@ import androidx.compose.ui.unit.dp
 @Composable
 private fun HorizontalStartCenterEndBox(
     modifier: Modifier = Modifier,
-    startContent: @Composable (BoxScope.(Modifier) -> Unit) = {},
-    centerContent: @Composable (BoxScope.(Modifier) -> Unit) = {},
+    startContent: @Composable BoxScope.(Modifier) -> Unit = {},
+    centerContent: @Composable BoxScope.(Modifier) -> Unit = {},
     endContent: @Composable BoxScope.(Modifier) -> Unit = {},
 ) {
     Box(modifier = modifier) {
