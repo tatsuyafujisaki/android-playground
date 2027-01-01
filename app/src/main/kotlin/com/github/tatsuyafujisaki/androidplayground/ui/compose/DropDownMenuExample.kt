@@ -37,7 +37,7 @@ fun <T> DropdownMenuExample(
 
     ExposedDropdownMenuBox(
         expanded = expanded,
-        onExpandedChange = { expanded = !expanded },
+        onExpandedChange = { expanded = it },
         modifier = modifier,
     ) {
         TextField(
