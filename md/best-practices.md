@@ -25,12 +25,13 @@ Select the first of the following options that applies to your use case.
 
 ## Use A rather than B for simplicity (except for Jetpack Compose)
 
- A                                        | B                                                           | Note                           
-------------------------------------------|-------------------------------------------------------------|--------------------------------
- `Activity.resources` | `Activity.context.resources`    
- `Activity.getString(...)`                | `Activity.resources.getString(...)`                         
- `String.toUri()`                         | `Uri.parse(...)`                                            
- `bundleOf(...)`                          | `Bundle().apply { ... }`                                    
- `CharSequence.isDigitsOnly()`            | (old-school ways to check if a string contains only digits) 
- `Intent.getStringExtra("foo")`           | `Intent.extras?.getString("foo")`                           | The same goes for other types. 
- `Uri.encode(url)`                        | `URLEncoder.encode(url, Charsets.UTF_8.name())`             
+ A                                        | B                                                           | Note                                                                                                     
+------------------------------------------|-------------------------------------------------------------|----------------------------------------------------------------------------------------------------------
+ `View.resources`                         | `View.context.resources`                                    |                                                                                                          
+ `Activity.getString(...)`                | `Activity.resources.getString(...)`                         |                                                                                                          
+ `String.toUri()`                         | `Uri.parse(...)`                                            |                                                                                                          
+ `bundleOf(...)`                          | `Bundle().apply { ... }`                                    |                                                                                                          
+ `CharSequence.isDigitsOnly()`            | (old-school ways to check if a string contains only digits) |                                                                                                          
+ `Intent.getStringExtra("foo")`           | `Intent.extras?.getString("foo")`                           | The same goes for other types; on API 33+, use typed `getParcelableExtra(name, Class)` and `getSerializableExtra(name, Class)`. 
+
+Note: `Uri.encode()` and `URLEncoder.encode()` are not interchangeable. `Uri.encode()` percent-encodes spaces as `%20` for URI components, whereas `URLEncoder.encode(s, Charsets.UTF_8)` encodes `application/x-www-form-urlencoded` data (using `+` for spaces; on API 33+, pass `Charsets.UTF_8` directly without `.name()`).
