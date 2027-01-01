@@ -1,4 +1,3 @@
-import com.google.firebase.appdistribution.gradle.firebaseAppDistribution
 import com.mikepenz.aboutlibraries.plugin.DuplicateMode
 import java.util.Properties
 
@@ -44,7 +43,6 @@ android {
         targetSdk = libs.versions.compile.target.sdk.get().toInt()
         versionCode = 1
         versionName = "1.0.0"
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     // https://developer.android.com/build/build-variants#signing
@@ -60,17 +58,6 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
-
-            // https://firebase.google.com/docs/app-distribution/android/app-testing-agent
-            // https://firebase.google.com/docs/app-distribution/android/distribute-gradle#step_3_configure_your_distribution_properties
-            // How to create and distribute an APK file:
-            // `./gradlew assembleDebug appDistributionUploadDebug`
-            firebaseAppDistribution {
-                // `gcloud firebase test android models list shows` the available device models.
-                testDevices = "model=tokay,version=37,locale=en,orientation=portrait"
-                testCases = "launch-test"
-                testCasesFile = "firebase-tests/tests.yaml"
-            }
         }
         release {
             isMinifyEnabled = true
@@ -90,8 +77,6 @@ android {
 }
 
 dependencies {
-    androidTestImplementation(libs.ui.test.junit4)
-    debugImplementation(libs.ui.test.manifest)
     debugImplementation(libs.ui.tooling)
     implementation(libs.about.libraries.compose)
     implementation(libs.about.libraries.core)
@@ -138,7 +123,6 @@ dependencies {
     ksp(libs.hilt.android.compiler)
     ksp(libs.kotlinx.metadata.jvm)
     ksp(libs.room.compiler)
-    testImplementation(kotlin("test-junit"))
 }
 
 aboutLibraries {
