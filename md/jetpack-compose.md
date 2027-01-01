@@ -5,7 +5,7 @@
 > value of Modifier. It should appear as the first optional parameter in the parameter list
 
 - https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier
-- https://twitter.github.io/compose-rules/rules/#modifiers-should-have-default-parameters
+- https://mrmans0n.github.io/compose-rules/rules/#modifiers-should-have-default-parameters
 
 > Note: It is a best practice to pass a modifier to every composable and set it to a default value.
 
@@ -42,7 +42,7 @@ How does the order of clickable() and padding() affect the touch target?
 # Content padding
 
 - is a padding for an entire list. The padding also scrolls along with the content.
-- https://developer.android.com/jetpack/compose/lists
+- https://developer.android.com/develop/ui/compose/lists
 - https://youtu.be/1ANt65eoNhQ?t=166
 
 # LazyColumn
@@ -52,7 +52,7 @@ Google recommends specifying a `key` in `items` in LazyColumn. The benefits are 
 - You can keep the scroll position when the Activity is recreated, or even when you scroll away and
   scroll back.
 - Jetpack Compose avoids unnecessarily recomposing the entire list when an item is removed.
-- https://developer.android.com/jetpack/compose/lists#item-keys
+- https://developer.android.com/develop/ui/compose/lists#item-keys
 - https://youtu.be/PMMY23F0CFg?t=2061
 
 # Pager in Compose
@@ -71,10 +71,7 @@ HorizontalPager(state = pagerState) { page ->
                 // Calculate the absolute offset for the current page from the
                 // scroll position. We use the absolute value which allows us to mirror
                 // any effects for both directions
-                val pageOffset = (
-                        (pagerState.currentPage - page) + pagerState
-                            .currentPageOffsetFraction
-                        ).absoluteValue
+                val pageOffset = pagerState.getOffsetDistanceInPages(page).absoluteValue
 
                 // We animate the alpha, between 50% and 100%
                 alpha = lerp(
@@ -89,20 +86,15 @@ HorizontalPager(state = pagerState) { page ->
 }
 ```
 
-- [PagerState.currentPage](https://developer.android.com/reference/kotlin/androidx/compose/foundation/pager/PagerState#currentPage())
-    - is the page that sits closest to the snapped position.
-    - may or may not be the current page.
-- [PagerState.currentPageOffsetFraction](https://developer.android.com/reference/kotlin/androidx/compose/foundation/pager/PagerState#currentPageOffsetFraction())
-    - indicates how far the current page is to the snapped position.
-        - is between -0.0 and -0.5 if the current page has space in the left.
-        - is between 0.0 and 0.5 if the current page has space in the right.
-        - never goes beyond -0.5 or 0.5, because if it does, the page is too far from the snapped
-          position to be called the current page.
+- [PagerState.getOffsetDistanceInPages](https://developer.android.com/reference/kotlin/androidx/compose/foundation/pager/PagerState#getOffsetDistanceInPages(kotlin.Int))
+    - returns the distance in pages from the current scroll position to `page`.
+    - is `0f` when `page` is at the snapped position, negative when scrolled past, and positive
+      when upcoming.
 - `page` in `pageContent` of `HorizontalPager`
     - is the page being processed.
     - may or may not be the current page.
 
-https://developer.android.com/jetpack/compose/layouts/pager#scroll-effects
+https://developer.android.com/develop/ui/compose/layouts/pager#scroll-effects
 
 # ViewModel
 
@@ -128,7 +120,7 @@ https://developer.android.com/topic/architecture/ui-layer/stateholders#business-
 
 # Best practices
 
-- Use `contentPadding` when you want to add padding around each item.
+- Use `contentPadding` when you want to add padding around the edges of a scrollable list so the padding scrolls with the content without clipping items. Use `Arrangement.spacedBy()` to add spacing between items.
     - https://developer.android.com/develop/ui/compose/lists#content-padding
 
 ## How do I preview a composable that depends on a ViewModel?
