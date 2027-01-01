@@ -12,7 +12,7 @@ import androidx.compose.ui.tooling.preview.datasource.LoremIpsum
 
 @Preview(showBackground = true)
 @Composable
-private fun SingleLineTextPreview(
+private fun SingleLineTextExample(
     @PreviewParameter(LoremIpsum::class) text: String,
 ) {
     Row(modifier = Modifier.fillMaxSize()) {

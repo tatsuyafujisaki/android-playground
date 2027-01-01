@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.dp
 
 @Preview(showBackground = true)
 @Composable
-private fun VerticalDividerExamplePreview() {
+private fun VerticalDividerExample() {
     Row(modifier = Modifier.height(IntrinsicSize.Min)) {
         Text(text = "🍎")
         VerticalDivider(

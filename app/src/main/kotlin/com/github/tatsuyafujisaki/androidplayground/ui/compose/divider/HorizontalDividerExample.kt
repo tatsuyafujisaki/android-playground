@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.dp
 
 @Preview(showBackground = true)
 @Composable
-private fun HorizontalDividerPreview() {
+private fun HorizontalDividerExample() {
     Column(modifier = Modifier.width(IntrinsicSize.Min)) {
         Text("🍎")
         HorizontalDivider(

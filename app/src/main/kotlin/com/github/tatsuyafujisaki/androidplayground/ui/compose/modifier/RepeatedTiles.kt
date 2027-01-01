@@ -39,7 +39,7 @@ private fun Modifier.repeatedTiles(): Modifier {
 
 @Preview
 @Composable
-private fun RepeatedTileSpacerExample() {
+private fun RepeatedTileSpacerPreview() {
     Spacer(
         Modifier
             .repeatedTiles()

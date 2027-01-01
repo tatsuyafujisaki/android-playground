@@ -15,11 +15,8 @@ import com.github.tatsuyafujisaki.androidplayground.R
 
 @Preview(showBackground = true)
 @Composable
-private fun ShadowIconExample(modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier,
-        contentAlignment = Alignment.Center,
-    ) {
+private fun ShadowIconExample() {
+    Box(contentAlignment = Alignment.Center) {
         val painter = painterResource(R.drawable.favorite_24)
         Icon(
             painter = painter,

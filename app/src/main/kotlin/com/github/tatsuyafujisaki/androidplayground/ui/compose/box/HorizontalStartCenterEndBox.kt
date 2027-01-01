@@ -29,9 +29,9 @@ private fun HorizontalStartCenterEndBox(
 
 @Preview
 @Composable
-private fun HorizontalStartCenterEndBoxPreview(modifier: Modifier = Modifier) {
+private fun HorizontalStartCenterEndBoxPreview() {
     HorizontalStartCenterEndBox(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxWidth()
             .height(height = 48.dp),
         startContent = {

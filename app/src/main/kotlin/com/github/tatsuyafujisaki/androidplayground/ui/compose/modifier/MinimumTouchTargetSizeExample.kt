@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.IntSize
 
 @Preview
 @Composable
-private fun Example() {
+private fun OnSizeChangedExample() {
     val density = LocalDensity.current
     Text(
         text = "Hello",

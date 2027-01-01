@@ -26,7 +26,7 @@ private fun TextButtonExample() {
 
 @Preview(showBackground = true)
 @Composable
-private fun TextButton48() {
+private fun TextButton48Example() {
     TextButton(
         onClick = {},
     ) {
@@ -36,7 +36,7 @@ private fun TextButton48() {
 
 @Preview(showBackground = true)
 @Composable
-private fun TextButton44() {
+private fun TextButton44Example() {
     TextButton(
         onClick = {},
         modifier = Modifier.sizeIn(minWidth = 44.dp, minHeight = 44.dp)

@@ -12,9 +12,9 @@ import androidx.compose.ui.unit.dp
 
 @Preview
 @Composable
-private fun RoundedCornerExample(modifier: Modifier = Modifier) {
+private fun RoundedCornerExample() {
     Box(
-        modifier = modifier
+        modifier = Modifier
             .size(100.dp)
             .background(Color.Red)
             .background(color = Color.Blue, shape = RoundedCornerShape(4.dp)),
