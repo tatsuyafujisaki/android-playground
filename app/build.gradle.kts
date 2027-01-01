@@ -128,6 +128,7 @@ dependencies {
     implementation(libs.ui.tooling.preview)
     implementation(platform(libs.compose.bom))
     implementation(platform(libs.firebase.bom))
+    implementation(platform(libs.okhttp.bom))
     implementation(platform(libs.retrofit.bom))
     ksp(libs.appfunctions.compiler)
     ksp(libs.hilt.android.compiler)
