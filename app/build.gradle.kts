@@ -20,10 +20,14 @@ ksp {
 }
 
 // https://developer.android.com/studio/publish/app-signing#secure-shared-keystore
-val keystorePropertiesFile: File = rootProject.file("keystore.properties")
-val keystoreProperties = Properties().apply {
-    keystorePropertiesFile.inputStream().use(::load)
-}
+val keystoreProperties: Properties? =
+    providers.fileContents(
+        rootProject.layout.projectDirectory.file("keystore.properties"),
+    ).asText.orNull?.let { content ->
+        Properties().apply {
+            content.reader().use { load(it) }
+        }
+    }
 
 android {
     namespace = "com.github.tatsuyafujisaki.androidplayground"
@@ -47,11 +51,13 @@ android {
 
     // https://developer.android.com/build/build-variants#signing
     signingConfigs {
-        create("release") {
-            keyAlias = keystoreProperties["keyAlias"] as String
-            keyPassword = keystoreProperties["keyPassword"] as String
-            storeFile = file(path = keystoreProperties["storeFile"] as String)
-            storePassword = keystoreProperties["storePassword"] as String
+        if (keystoreProperties != null) {
+            create("release") {
+                keyAlias = keystoreProperties["keyAlias"] as String
+                keyPassword = keystoreProperties["keyPassword"] as String
+                storeFile = file(path = keystoreProperties["storeFile"] as String)
+                storePassword = keystoreProperties["storePassword"] as String
+            }
         }
     }
 
@@ -66,7 +72,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt")
             )
 
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = signingConfigs.findByName("release")
         }
     }
 
