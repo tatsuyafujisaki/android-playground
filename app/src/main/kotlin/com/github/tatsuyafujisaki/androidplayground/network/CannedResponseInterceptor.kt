@@ -1,16 +1,12 @@
 package com.github.tatsuyafujisaki.androidplayground.network
 
-import java.time.LocalDateTime
 import okhttp3.Interceptor
 import okhttp3.Protocol
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 
 @Suppress("unused")
-class CannedResponseInterceptor(
-    private val cache: Set<Triple<String, String, LocalDateTime>>,
-    private val upsert: (String, String) -> Unit,
-) : Interceptor {
+class CannedResponseInterceptor : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
         val request = chain.request()
 
