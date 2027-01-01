@@ -6,7 +6,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -48,14 +47,12 @@ fun WebViewTopBar(
                 Icon(
                     painter = painterResource(R.drawable.arrow_back_24),
                     contentDescription = null,
-                    tint = if (canGoBack) Color.Black else Color.Gray,
                 )
             }
             IconButton(onReloadClick) {
                 Icon(
                     painter = painterResource(R.drawable.refresh_24),
                     contentDescription = null,
-                    tint = Color.Black,
                 )
             }
             IconButton(
@@ -65,7 +62,6 @@ fun WebViewTopBar(
                 Icon(
                     painter = painterResource(R.drawable.arrow_forward_24),
                     contentDescription = null,
-                    tint = if (canGoForward) Color.Black else Color.Gray,
                 )
             }
         },
