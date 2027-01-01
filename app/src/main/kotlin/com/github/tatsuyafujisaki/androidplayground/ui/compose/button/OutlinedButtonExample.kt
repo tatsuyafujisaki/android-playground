@@ -28,7 +28,7 @@ fun OutlinedButtonExample(
             width = 4.dp,
             color = Color.Red,
         ),
-        colors = ButtonDefaults.buttonColors(
+        colors = ButtonDefaults.outlinedButtonColors(
             containerColor = Color.White,
             disabledContainerColor = Color.Gray,
         ),
