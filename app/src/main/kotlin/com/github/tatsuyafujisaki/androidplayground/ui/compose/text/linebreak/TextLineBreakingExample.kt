@@ -8,11 +8,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.Slider
-import androidx.compose.material3.rememberSliderState
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.SpanStyle
@@ -46,16 +44,16 @@ private val presetNameStyle = SpanStyle(fontWeight = FontWeight.Bold, fontSize =
 @Preview
 @Composable
 private fun TextLineBreakingExample() {
-    val selectedFontSize = remember { mutableFloatStateOf(16f) }
+    val sliderState = rememberSliderState(
+        value = 16f,
+        trackRange = 8f..48f,
+    )
 
     Column(modifier = Modifier.fillMaxSize()) {
-        Text("Font size: ${selectedFontSize.floatValue}")
+        Text("Font size: ${sliderState.value}")
         Slider(
-            state = rememberSliderState(
-                value = selectedFontSize.floatValue,
-                trackRange = 8f..48f,
-            ),
-            onValueChange = { value -> selectedFontSize.floatValue = value },
+            state = sliderState,
+            onValueChange = { value -> sliderState.value = value },
         )
 
         Row(Modifier.fillMaxWidth()) {
@@ -73,7 +71,7 @@ private fun TextLineBreakingExample() {
                         }
                         append(demoText)
                     }, style = TextStyle(
-                        lineBreak = preset, fontSize = selectedFontSize.floatValue.sp
+                        lineBreak = preset, fontSize = sliderState.value.sp
                     ), modifier = textModifier.weight(1f)
                 )
             }

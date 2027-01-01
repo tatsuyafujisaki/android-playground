@@ -3,11 +3,10 @@ package com.github.tatsuyafujisaki.androidplayground.ui.compose
 import android.util.Log
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Slider
-import androidx.compose.material3.rememberSliderState
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -22,23 +21,23 @@ fun SliderExample(
     onValueChangeFinished: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var sliderValue by remember { mutableFloatStateOf(0f) }
+    val sliderState = rememberSliderState(
+        value = 0f,
+        trackRange = 0f..maxValue,
+    )
     var started by remember { mutableStateOf(true) }
 
     Column(modifier = modifier) {
-        Text(text = sliderValue.toString())
+        Text(text = sliderState.value.toString())
         Slider(
-            state = rememberSliderState(
-                value = sliderValue,
-                trackRange = 0f..maxValue,
-            ),
+            state = sliderState,
             onValueChange = {
                 if (started) {
                     started = false
                     onValueChangeStarted()
                 }
                 onValueChange(it)
-                sliderValue = it
+                sliderState.value = it
             },
             onValueChangeFinished = {
                 started = true
