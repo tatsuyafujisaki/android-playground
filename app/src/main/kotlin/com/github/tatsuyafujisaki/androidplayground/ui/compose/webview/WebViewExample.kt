@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -33,6 +34,7 @@ fun WebViewExample(
     var canGoBack by remember { mutableStateOf(false) }
     var canGoForward by remember { mutableStateOf(false) }
     var webView by remember { mutableStateOf<WebView?>(null) }
+    val currentOnClick by rememberUpdatedState(onClick)
     val goBack: () -> Unit = {
         val view = webView
         if (view != null && view.canGoBack()) view.goBack() else onBack()
@@ -70,22 +72,21 @@ fun WebViewExample(
                             canGoForward = view?.canGoForward() == true
                         }
                     }
-                    onClick?.let { onTap ->
-                        val gestureDetector = GestureDetector(
-                            context,
-                            object : GestureDetector.SimpleOnGestureListener() {
-                                override fun onSingleTapUp(e: MotionEvent): Boolean {
-                                    onTap()
-                                    return true
-                                }
-                            },
-                        )
-                        setOnTouchListener { v, event ->
-                            if (gestureDetector.onTouchEvent(event)) {
-                                v.performClick()
+                    val gestureDetector = GestureDetector(
+                        context,
+                        object : GestureDetector.SimpleOnGestureListener() {
+                            override fun onSingleTapUp(e: MotionEvent): Boolean {
+                                val onTap = currentOnClick ?: return false
+                                onTap()
+                                return true
                             }
-                            false
+                        },
+                    )
+                    setOnTouchListener { v, event ->
+                        if (currentOnClick != null && gestureDetector.onTouchEvent(event)) {
+                            v.performClick()
                         }
+                        false
                     }
                     webView = this
                 }
